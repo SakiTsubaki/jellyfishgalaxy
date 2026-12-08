@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chiikawa: ¿Por qué el universo de Chiikawa es en realidad terror cósmico lovecraftiano?</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --kawaii-bg: #fff5f8;
+      --kawaii-pink: #ff8fb1;
+      --kawaii-yellow: #ffe699;
+      --kawaii-blue: #a2d2ff;
+      --void-bg: #070709;
+      --crimson: #ff1e42;
+      --eldritch-green: #39ff14;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--kawaii-bg);
+      transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
+    .font-kawaii-display { font-family: 'Fredoka', cursive, sans-serif; }
+    .font-kawaii-body { font-family: 'Quicksand', sans-serif; }
+    .font-eldritch-title { font-family: 'Cinzel', serif; }
+    .font-dossier { font-family: 'Space Mono', monospace; }
+
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem 1.5rem 5rem 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.97) translateY(12px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+
+
+    .theme-kawaii {
+      background: radial-gradient(circle at 15% 20%, #ffe3ec 0%, transparent 45%),
+                  radial-gradient(circle at 85% 80%, #fff3cd 0%, transparent 45%),
+                  #fff8fa;
+      color: #4a3b42;
+    }
+
+    .kawaii-card {
+      background: #ffffff;
+      border: 4px solid #ffb3c6;
+      border-radius: 2rem;
+      box-shadow: 0 10px 0 #ffb3c6, 0 18px 25px rgba(255, 143, 177, 0.25);
+    }
+
+    .kawaii-badge {
+      background: #ffe699;
+      border: 3px solid #f4c430;
+      border-radius: 9999px;
+      box-shadow: 0 4px 0 #f4c430;
+    }
+
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .animate-float {
+      animation: floatBounce 3.2s ease-in-out infinite;
+    }
+
+
+    .theme-void {
+      background-color: #070709;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(130, 10, 30, 0.16) 0%, transparent 70%),
+        linear-gradient(rgba(255, 30, 66, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 30, 66, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: #e8e6e3;
+    }
+
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.35) 50%
+      );
+      background-size: 100% 4px;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    body.dark-mode .scanlines {
+      opacity: 1;
+    }
+
+
+    @keyframes glitchText {
+      0% { text-shadow: 3px 0 #ff1e42, -3px 0 #39ff14; transform: translate(0); }
+      20% { text-shadow: -3px 0 #ff1e42, 3px 0 #39ff14; transform: translate(-2px, 1px); }
+      40% { text-shadow: 3px 0 #ff1e42, -3px 0 #39ff14; transform: translate(2px, -1px); }
+      60% { text-shadow: -2px 0 #ff1e42, 2px 0 #39ff14; transform: translate(-1px, -2px); }
+      80% { text-shadow: 2px 0 #ff1e42, -2px 0 #39ff14; transform: translate(1px, 2px); }
+      100% { text-shadow: 3px 0 #ff1e42, -3px 0 #39ff14; transform: translate(0); }
+    }
+
+    .glitch-effect {
+      animation: glitchText 0.45s infinite alternate-reverse;
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-6px, 4px); }
+      40% { transform: translate(6px, -4px); }
+      60% { transform: translate(-4px, -3px); }
+      80% { transform: translate(4px, 3px); }
+    }
+
+    .shake-once {
+      animation: screenShake 0.4s ease-in-out;
+    }
+
+
+    .dossier-card {
+      background: rgba(16, 16, 22, 0.92);
+      border: 2px solid #ff1e42;
+      border-radius: 0.75rem;
+      box-shadow: 6px 6px 0px #7a091c, 0 0 30px rgba(255, 30, 66, 0.15);
+      position: relative;
+    }
+
+    .stamp-classified {
+      border: 3px solid #ff1e42;
+      color: #ff1e42;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      padding: 0.2rem 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      transform: rotate(-4deg);
+      display: inline-block;
+      border-radius: 0.35rem;
+      background: rgba(255, 30, 66, 0.08);
+    }
+
+
+    .conspiracy-strings {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+
+    @keyframes eldritchPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 30, 66, 0.6)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 20px rgba(255, 30, 66, 0.95)); }
+    }
+
+    .eldritch-eye {
+      animation: eldritchPulse 3s ease-in-out infinite;
+    }
+
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 30, 66, 0.4); border-radius: 3px; }
+  </style>
+</head>
+<body class="kawaii-mode">
+
+
+  <div class="scanlines"></div>
+
+
+  <div class="fixed top-0 left-0 w-full h-2 z-50 bg-black/10">
+    <div id="progressBar" class="h-full transition-all duration-300 rounded-r-full bg-[#ff8fb1]" style="width: 11.11%;"></div>
+  </div>
+
+
+  <section class="slide theme-kawaii active" data-theme="kawaii">
+    <div class="max-w-4xl w-full text-center relative z-10">
+
+      <div class="flex justify-center gap-6 mb-4">
+        <span class="kawaii-badge px-4 py-1.5 font-kawaii-display text-sm md:text-base text-[#7a5c00] tracking-wide">
+          ✨ INVESTIGACIÓN MUY SERIA & CIENTÍFICA ✨
+        </span>
+      </div>
+
+
+      <div class="flex justify-center items-end gap-4 md:gap-8 my-6 animate-float">
+        <!-- Chiikawa -->
+        <svg class="w-24 h-24 md:w-32 md:h-32" viewBox="0 0 120 120">
+          <circle cx="35" cy="30" r="14" fill="#fff" stroke="#4a3b42" stroke-width="4"/>
+          <circle cx="85" cy="30" r="14" fill="#fff" stroke="#4a3b42" stroke-width="4"/>
+          <ellipse cx="60" cy="68" rx="44" ry="38" fill="#fff" stroke="#4a3b42" stroke-width="4"/>
+          <!-- Eyes -->
+          <circle cx="44" cy="62" r="5" fill="#4a3b42"/>
+          <circle cx="42" cy="60" r="1.8" fill="#fff"/>
+          <circle cx="76" cy="62" r="5" fill="#4a3b42"/>
+          <circle cx="74" cy="60" r="1.8" fill="#fff"/>
+          <!-- Blush -->
+          <ellipse cx="33" cy="72" rx="7" ry="4" fill="#ff9ebb" opacity="0.8"/>
+          <ellipse cx="87" cy="72" rx="7" ry="4" fill="#ff9ebb" opacity="0.8"/>
+          <!-- Mouth -->
+          <path d="M52 72 Q56 77 60 72 Q64 77 68 72" fill="none" stroke="#4a3b42" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Hachiware -->
+        <svg class="w-24 h-24 md:w-32 md:h-32" viewBox="0 0 120 120">
+          <!-- Cat Ears -->
+          <path d="M25 48 L32 16 L54 36 Z" fill="#72b5f7" stroke="#4a3b42" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M95 48 L88 16 L66 36 Z" fill="#72b5f7" stroke="#4a3b42" stroke-width="4" stroke-linejoin="round"/>
+          <ellipse cx="60" cy="68" rx="44" ry="38" fill="#fff" stroke="#4a3b42" stroke-width="4"/>
+          <!-- Blue Hair Bangs -->
+          <path d="M22 52 Q40 30 60 44 Q80 30 98 52 Q85 28 60 30 Q35 28 22 52 Z" fill="#72b5f7"/>
+          <!-- Eyes -->
+          <circle cx="44" cy="62" r="5" fill="#4a3b42"/>
+          <circle cx="42" cy="60" r="1.8" fill="#fff"/>
+          <circle cx="76" cy="62" r="5" fill="#4a3b42"/>
+          <circle cx="74" cy="60" r="1.8" fill="#fff"/>
+          <!-- Blush -->
+          <ellipse cx="33" cy="72" rx="7" ry="4" fill="#ff9ebb" opacity="0.8"/>
+          <ellipse cx="87" cy="72" rx="7" ry="4" fill="#ff9ebb" opacity="0.8"/>
+          <!-- Happy Mouth -->
+          <path d="M52 72 Q60 82 68 72 Z" fill="#ff8fb1" stroke="#4a3b42" stroke-width="3"/>
+        </svg>
+
+        <!-- Usagi -->
+        <svg class="w-24 h-28 md:w-32 md:h-36" viewBox="0 0 120 140">
+          <!-- Long Bunny Ears -->
+          <rect x="38" y="8" width="14" height="48" rx="7" fill="#fff2b2" stroke="#4a3b42" stroke-width="4"/>
+          <rect x="68" y="8" width="14" height="48" rx="7" fill="#fff2b2" stroke="#4a3b42" stroke-width="4"/>
+          <ellipse cx="60" cy="88" rx="44" ry="38" fill="#fff2b2" stroke="#4a3b42" stroke-width="4"/>
+          <!-- Chaotic Eyes -->
+          <circle cx="44" cy="82" r="5.5" fill="#4a3b42"/>
+          <circle cx="42" cy="80" r="2" fill="#fff"/>
+          <circle cx="76" cy="82" r="5.5" fill="#4a3b42"/>
+          <circle cx="74" cy="80" r="2" fill="#fff"/>
+          <!-- Blush -->
+          <ellipse cx="33" cy="92" rx="7" ry="4" fill="#ff9ebb" opacity="0.8"/>
+          <ellipse cx="87" cy="92" rx="7" ry="4" fill="#ff9ebb" opacity="0.8"/>
+          <!-- Smug Mouth -->
+          <path d="M50 92 Q55 97 60 92 Q65 97 70 92" fill="none" stroke="#4a3b42" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="font-kawaii-display text-4xl sm:text-5xl md:text-6xl font-bold text-[#ff5c8a] leading-tight drop-shadow-sm mb-4">
+        Chiikawa: ¿Por qué el universo de Chiikawa es en realidad terror cósmico lovecraftiano?
+      </h1>
+
+      <div class="kawaii-card p-5 md:p-6 max-w-2xl mx-auto mt-4">
+        <p class="font-kawaii-body text-lg md:text-xl font-bold text-[#5c4751]">
+          Un análisis forense sobre por qué esta serie adorable es en realidad <span class="text-[#ff5c8a] underline decoration-wavy">Bloodborne con pastelitos</span>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: LA FACHADA -->
+  <section class="slide theme-kawaii" data-theme="kawaii">
+    <div class="max-w-5xl w-full">
+      <div class="text-center mb-8">
+        <span class="kawaii-badge px-4 py-1 font-kawaii-display text-sm text-[#7a5c00]">FASE 1: LA TRAMPA VISUAL</span>
+        <h2 class="font-kawaii-display text-3xl sm:text-5xl font-bold text-[#ff5c8a] mt-3">
+          Lo que el público inocente cree que es
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="kawaii-card p-6 text-center transform hover:-translate-y-1 transition">
+          <div class="text-5xl mb-3">🍡</div>
+          <h3 class="font-kawaii-display text-2xl font-bold text-[#ff7096] mb-2">Criaturas chiquitas</h3>
+          <p class="font-kawaii-body font-semibold text-[#5c4751]">
+            Bolitas de masa suaves que parecen malvaviscos con ansiedad social y patitas cortas.
+          </p>
+        </div>
+
+        <div class="kawaii-card p-6 text-center transform hover:-translate-y-1 transition">
+          <div class="text-5xl mb-3">🍜</div>
+          <h3 class="font-kawaii-display text-2xl font-bold text-[#ff7096] mb-2">Comida gigante</h3>
+          <p class="font-kawaii-body font-semibold text-[#5c4751]">
+            Ramen tamaño alberca, panqueques colosales y fuentes de pudín que brotan mágicamente del suelo.
+          </p>
+        </div>
+
+        <div class="kawaii-card p-6 text-center transform hover:-translate-y-1 transition">
+          <div class="text-5xl mb-3">🎵</div>
+          <h3 class="font-kawaii-display text-2xl font-bold text-[#ff7096] mb-2">Sonidos adorables</h3>
+          <p class="font-kawaii-body font-semibold text-[#5c4751]">
+            Diálogos profundos como <span class="bg-[#ffe699] px-2 rounded-lg">"¡Yaha!"</span>, <span class="bg-[#ffe699] px-2 rounded-lg">"Una..."</span> y <span class="bg-[#ffe699] px-2 rounded-lg">"Prii..."</span>. Parece un comercial de gomitas.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center">
+        <div class="inline-block bg-white/90 border-2 border-dashed border-[#ff8fb1] rounded-2xl px-6 py-3 font-kawaii-body font-bold text-[#7a5c68]">
+          "Ay qué bonito anime para ver antes de dormir y relajarme" — <span class="italic">Últimas palabras de gente ingenua.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: PRIMER RED FLAG -->
+  <section class="slide theme-kawaii" data-theme="kawaii">
+    <div class="max-w-5xl w-full">
+      <div class="text-center mb-6">
+        <span class="bg-[#ffccd5] border-2 border-[#ff4d6d] text-[#a4133c] px-4 py-1 rounded-full font-kawaii-display text-sm font-bold">
+          🚩 PRIMER RED FLAG DETECTADO
+        </span>
+        <h2 class="font-kawaii-display text-3xl sm:text-5xl font-bold text-[#d90429] mt-3">
+          Capitalismo tardío en el bosque
+        </h2>
+      </div>
+
+      <div class="kawaii-card p-6 md:p-8 border-[#ff758f]">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div class="space-y-4 font-kawaii-body text-base md:text-lg font-bold text-[#4a3b42]">
+            <p class="p-3 bg-[#fff0f3] rounded-2xl border-2 border-[#ffb3c1]">
+              🌱 <strong>Mano de obra precaria:</strong> Miden 20 centímetros y tienen que arrancar maleza bajo el sol por unas cuantas monedas.
+            </p>
+            <p class="p-3 bg-[#fff0f3] rounded-2xl border-2 border-[#ffb3c1]">
+              📝 <strong>Burocracia implacable:</strong> Si repruebas el examen de certificación (<em>Kusa-mushiri</em>), tu salario sigue en la miseria. Chiikawa lo ha reprobado varias veces y llora.
+            </p>
+            <p class="p-3 bg-[#fff0f3] rounded-2xl border-2 border-[#ffb3c1]">
+              ⚔️ <strong>Cazar para comer:</strong> La única forma de ganar buen dinero es arriesgar la vida cazando monstruos gigantes con un tenedor rosa.
+            </p>
+          </div>
+
+          <div class="bg-[#ffe5ec] p-6 rounded-3xl border-4 border-[#ff8fa3] text-center">
+            <div class="flex justify-center items-center mb-3">
+  <img src="imgs/cueva-hachiware.png" alt="Hipoteca y gastos" class="w-16 h-16 object-contain">
+</div>
+            <h3 class="font-kawaii-display text-2xl font-bold text-[#c9184a] mb-2">
+              ¿Para qué todo esto?
+            </h3>
+            <p class="font-kawaii-body font-bold text-[#590d22] text-lg">
+              Para pagar una hipoteca en una cueva vacía sin muebles, mientras Hachiware duerme en una caverna abierta donde entran bichos de noche.
+            </p>
+            <div class="mt-4 inline-block bg-[#c9184a] text-white font-kawaii-display px-4 py-1.5 rounded-xl text-sm">
+              ¿Es esto ternura... o una distopía laboral?
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: LA RUPTURA (TRANSICIÓN AL ABISMO) -->
+  <section class="slide theme-void" data-theme="void">
+    <div class="max-w-4xl w-full text-center relative z-10 px-4">
+      <div class="mb-6">
+        <span class="stamp-classified text-sm md:text-base">⚠️ ADVERTENCIA DE CORRUPCIÓN COGNITIVA</span>
+      </div>
+
+      <!-- Eldritch Eye SVG -->
+      <div class="flex justify-center my-6">
+        <svg class="w-32 h-32 md:w-40 md:h-40 eldritch-eye" viewBox="0 0 200 200">
+          <!-- Tentacles / Rays -->
+          <path d="M100 10 Q115 45 100 60 Q85 45 100 10" fill="#ff1e42"/>
+          <path d="M100 190 Q115 155 100 140 Q85 155 100 190" fill="#ff1e42"/>
+          <path d="M10 100 Q45 85 60 100 Q45 115 10 100" fill="#ff1e42"/>
+          <path d="M190 100 Q155 85 140 100 Q155 115 190 100" fill="#ff1e42"/>
+          <path d="M35 35 Q65 55 72 72 Q55 65 35 35" fill="#9e0b22"/>
+          <path d="M165 35 Q135 55 128 72 Q145 65 165 35" fill="#9e0b22"/>
+          <path d="M35 165 Q65 145 72 128 Q55 135 35 165" fill="#9e0b22"/>
+          <path d="M165 165 Q135 145 128 128 Q145 135 165 165" fill="#9e0b22"/>
+          <!-- Outer Eye -->
+          <path d="M25 100 Q100 35 175 100 Q100 165 25 100 Z" fill="#140408" stroke="#ff1e42" stroke-width="5"/>
+          <!-- Iris -->
+          <circle cx="100" cy="100" r="30" fill="#ff1e42"/>
+          <!-- Slit Pupil -->
+          <ellipse cx="100" cy="100" rx="8" ry="26" fill="#070709"/>
+          <circle cx="92" cy="90" r="4" fill="#ffffff" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <h2 class="font-eldritch-title text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-wider uppercase leading-tight mb-6 glitch-effect">
+        Todo es risa y diversión...
+      </h2>
+
+      <p class="font-dossier text-xl sm:text-3xl text-[#ff1e42] font-bold tracking-widest uppercase border-y-2 border-[#ff1e42]/50 py-4">
+        HASTA QUE EMPIEZAS A LEER EL LORE.
+      </p>
+
+      <p class="font-dossier text-xs sm:text-sm text-gray-400 mt-6 tracking-widest">
+        [ INICIANDO DESCLASIFICACIÓN DE ARCHIVOS DEL ABISMO — NIVEL DE CORDURA: CRÍTICO ]
+      </p>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: EXPEDIENTE #01 - LAS QUIMERAS -->
+  <section class="slide theme-void" data-theme="void">
+    <!-- Red Conspiracy Board Strings -->
+    <svg class="conspiracy-strings" viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <line x1="0" y1="80" x2="1000" y2="520" stroke="#ff1e42" stroke-width="2" stroke-dasharray="8,6"/>
+      <line x1="150" y1="0" x2="820" y2="600" stroke="#ff1e42" stroke-width="1.5"/>
+      <line x1="900" y1="0" x2="120" y2="600" stroke="#ff1e42" stroke-width="1.5"/>
+    </svg>
+
+    <div class="max-w-5xl w-full relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="stamp-classified">EXPEDIENTE #01 // MUTACIÓN</span>
+        <span class="font-dossier text-xs text-[#39ff14]">ANOMALÍA BIOLÓGICA: CLASE-K</span>
+      </div>
+
+      <h2 class="font-eldritch-title text-3xl sm:text-5xl font-black text-[#ff1e42] mb-6">
+        Las Quimeras: Horror corporal puro
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="dossier-card p-6">
+          <h3 class="font-dossier text-xl font-bold text-white border-b border-[#ff1e42]/40 pb-2 mb-3">
+            🧬 ¿De dónde salen los monstruos?
+          </h3>
+          <p class="font-dossier text-sm md:text-base text-gray-300 leading-relaxed mb-4">
+            En el universo de Chiikawa, los monstruos que cazan por dinero <strong class="text-[#ff1e42]">no nacieron siendo bestias</strong>.
+          </p>
+          <p class="font-dossier text-sm md:text-base text-gray-300 leading-relaxed">
+            Son habitantes tiernos que sufrieron una metamorfosis grotesca tras pedir deseos desesperados o sucumbir a la envidia y el estrés.
+          </p>
+        </div>
+
+        <div class="dossier-card p-6 border-[#39ff14]" style="box-shadow: 6px 6px 0px #19590c;">
+          <h3 class="font-dossier text-xl font-bold text-[#39ff14] border-b border-[#39ff14]/40 pb-2 mb-3">
+            👁️ Casos documentados
+          </h3>
+          <ul class="font-dossier text-sm text-gray-200 space-y-3">
+            <li>
+              <strong class="text-[#ff1e42]">▸ Origen de la confusión:</strong> Una criatura mutada que conserva su mente original, le dice a Chiikawa "Mira en lo que me he convertido" (y luego ríe nerviosamente antes de sacar sus garras para atacarlo).
+            </li>
+            <li>
+              <strong class="text-[#ff1e42]">▸ Caso "Anoko":</strong> Una ex-compañera de trabajo que mutó en una bestia colosal y ahora disfruta aplastando a sus antiguos amigos mientras sonríe.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 dossier-card p-4 text-center bg-[#1a0509]">
+        <p class="font-dossier text-sm md:text-base text-[#ff8fa3]">
+          "Cuando cazan un monstruo para comprar ramen, probablemente están ejecutando a su antiguo vecino de la cueva de al lado."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: EXPEDIENTE #02 - YOROI-SAN Y DIOSES EXTERIORES -->
+  <section class="slide theme-void" data-theme="void">
+    <svg class="conspiracy-strings" viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <line x1="100" y1="50" x2="900" y2="150" stroke="#ff1e42" stroke-width="2"/>
+      <line x1="900" y1="150" x2="200" y2="500" stroke="#ff1e42" stroke-width="2" stroke-dasharray="6,6"/>
+    </svg>
+
+    <div class="max-w-5xl w-full relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="stamp-classified">EXPEDIENTE #02 // ENTIDADES SUPERIORES</span>
+        <span class="font-dossier text-xs text-[#39ff14]">OBSERVADORES NO-HUMANOS</span>
+      </div>
+
+      <h2 class="font-eldritch-title text-3xl sm:text-5xl font-black text-[#ff1e42] mb-6">
+        Los Yoroi-san y los Dioses exteriores
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Helmet / Armor SVG Card -->
+        <div class="dossier-card p-6 flex flex-col items-center text-center">
+          <svg class="w-20 h-20 mb-3" viewBox="0 0 100 100">
+            <path d="M25 45 C25 20, 75 20, 75 45 L80 80 L20 80 Z" fill="#2b2d42" stroke="#ff1e42" stroke-width="3"/>
+            <rect x="30" y="45" width="40" height="10" fill="#070709" stroke="#ff1e42" stroke-width="2"/>
+            <line x1="50" y1="45" x2="50" y2="75" stroke="#ff1e42" stroke-width="3"/>
+          </svg>
+          <h3 class="font-dossier font-bold text-lg text-white mb-2">Los Vigilantes blindados</h3>
+          <p class="font-dossier text-xs md:text-sm text-gray-300">
+            Gigantes con armadura medieval sin rostro. Reparten los trabajos, califican los exámenes y cobran las recompensas.
+          </p>
+        </div>
+
+        <div class="dossier-card p-6 flex flex-col items-center text-center">
+          <div class="text-5xl mb-3">🍞🌲</div>
+          <h3 class="font-dossier font-bold text-lg text-white mb-2">Ecosistema artificial</h3>
+          <p class="font-dossier text-xs md:text-sm text-gray-300">
+            ¿Por qué brota comida procesada de las piedras? El mundo funciona como un terrario diseñado por entidades incomprensibles.
+          </p>
+        </div>
+
+        <div class="dossier-card p-6 flex flex-col items-center text-center border-[#39ff14]" style="box-shadow: 6px 6px 0px #19590c;">
+          <div class="text-5xl mb-3">🔬👁️</div>
+          <h3 class="font-dossier font-bold text-lg text-[#39ff14] mb-2">¿Cuidadores o carceleros?</h3>
+          <p class="font-dossier text-xs md:text-sm text-gray-300">
+            Tienen estrictamente prohibido "encariñarse demasiado" con los Chiikawa. No son sus amigos: son los guardias de una granja experimental.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: EXPEDIENTE #03 - ARCOS DE TERROR PSICOLÓGICO -->
+  <section class="slide theme-void" data-theme="void">
+    <div class="max-w-5xl w-full relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span class="stamp-classified">EXPEDIENTE #03 // TRAUMA EXISTENCIAL</span>
+        <span class="font-dossier text-xs text-[#ff1e42]">ALERTA DE PESADILLA</span>
+      </div>
+
+      <h2 class="font-eldritch-title text-3xl sm:text-5xl font-black text-white mb-6">
+        Arcos que podrían ser cuentos de <span class="text-[#ff1e42]">Lovecraft</span>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Arco 1 -->
+        <div class="dossier-card p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-3xl">🪨⏳</span>
+            <h3 class="font-eldritch-title text-xl sm:text-2xl font-bold text-[#ff1e42]">
+              La Piedra de la pesadilla
+            </h3>
+          </div>
+          <p class="font-dossier text-sm text-gray-300 leading-relaxed mb-3">
+            Un artefacto maldito atrapa a Chiikawa en un <strong class="text-white">bucle temporal infinito</strong> donde vive el mismo día perfecto una y otra vez... excepto que lentamente empieza a notar fallos en la realidad y ve a sus amigos pudrirse o desaparecer.
+          </p>
+          <div class="bg-black/60 border border-[#ff1e42]/40 p-2.5 rounded font-dossier text-xs text-[#ff8fa3]">
+            Diagnóstico: Pérdida total de la noción del tiempo y terror cósmico ante objetos inanimados con voluntad propia.
+          </div>
+        </div>
+
+        <!-- Arco 2 -->
+        <div class="dossier-card p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-3xl">🧜‍♀️🩸</span>
+            <h3 class="font-eldritch-title text-xl sm:text-2xl font-bold text-[#ff1e42]">
+              El Arco de la Sirena (La Isla)
+            </h3>
+          </div>
+          <p class="font-dossier text-sm text-gray-300 leading-relaxed mb-3">
+            Una isla paradisíaca con comida gratis escondía un secreto oscuro: dos habitantes locales se volvieron inmortales tras <strong class="text-white">comerse la carne de una sirena</strong>. La sirena regresa en busca de venganza sangrienta mientras los isleños ocultan su crimen.
+          </p>
+          <div class="bg-black/60 border border-[#39ff14]/40 p-2.5 rounded font-dossier text-xs text-[#39ff14]">
+            Diagnóstico: "La Sombra sobre Innsmouth" pero con caritas tiernas y ukuleles.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: TABLA COMPARATIVA CIENTÍFICA -->
+  <section class="slide theme-void" data-theme="void">
+    <div class="max-w-5xl w-full relative z-10">
+      <div class="text-center mb-5">
+        <span class="stamp-classified mb-2">EVIDENCIA EMPÍRICA IRREFUTABLE</span>
+        <h2 class="font-eldritch-title text-2xl sm:text-4xl md:text-5xl font-black text-white">
+          H.P. Lovecraft <span class="text-[#ff1e42]">VS.</span> Nagano (Chiikawa)
+        </h2>
+      </div>
+
+      <div class="dossier-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse font-dossier text-xs sm:text-sm md:text-base">
+            <thead>
+              <tr class="bg-[#ff1e42] text-black font-bold uppercase">
+                <th class="p-3 sm:p-4 border-b border-black">Concepto</th>
+                <th class="p-3 sm:p-4 border-b border-black">En H.P. Lovecraft</th>
+                <th class="p-3 sm:p-4 border-b border-black">En Chiikawa</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#ff1e42]/30 text-gray-200">
+              <tr class="hover:bg-white/5">
+                <td class="p-3 sm:p-4 font-bold text-[#39ff14]">Insignificancia</td>
+                <td class="p-3 sm:p-4">El ser humano es una mota de polvo en un cosmos hostil.</td>
+                <td class="p-3 sm:p-4">Miden 20 cm y un insecto gigante los puede aplastar mientras van por pan.</td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="p-3 sm:p-4 font-bold text-[#39ff14]">Locura ante lo desconocido</td>
+                <td class="p-3 sm:p-4">Ver a Cthulhu destruye la cordura de los investigadores.</td>
+                <td class="p-3 sm:p-4">Chiikawa entra en pánico y llora hiperventilando cada 4 minutos.</td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="p-3 sm:p-4 font-bold text-[#39ff14]">Entidades incomprensibles</td>
+                <td class="p-3 sm:p-4">Dioses Exteriores que gobiernan sin empatía humana.</td>
+                <td class="p-3 sm:p-4">Los Yoroi-san y las deidades que hacen llover comida sin explicar por qué.</td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="p-3 sm:p-4 font-bold text-[#39ff14]">Mutación física</td>
+                <td class="p-3 sm:p-4">Habitantes de Innsmouth transformándose en seres abisales.</td>
+                <td class="p-3 sm:p-4">Quimeras deformes que conservan los recuerdos de su vida pasada.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: VEREDICTO FINAL (USAGI) -->
+  <section class="slide theme-void" data-theme="void">
+    <div id="chaosContainer" class="fixed inset-0 pointer-events-none z-30 overflow-hidden"></div>
+
+    <div class="max-w-4xl w-full text-center relative z-20">
+      <span class="stamp-classified mb-4">CONCLUSIÓN DEL EXPEDIENTE</span>
+
+      <!-- Eldritch Usagi SVG -->
+      <div class="flex justify-center my-4">
+        <svg id="usagiEldritch" class="w-32 h-36 md:w-40 md:h-44 eldritch-eye" viewBox="0 0 140 160">
+          <!-- Cosmic Halo -->
+          <circle cx="70" cy="95" r="58" fill="none" stroke="#ff1e42" stroke-width="2" stroke-dasharray="6,4"/>
+          <circle cx="70" cy="95" r="64" fill="none" stroke="#39ff14" stroke-width="1.5" stroke-dasharray="2,6"/>
+          <!-- Long Bunny Ears -->
+          <rect x="46" y="10" width="16" height="52" rx="8" fill="#fff2b2" stroke="#ff1e42" stroke-width="3.5"/>
+          <rect x="78" y="10" width="16" height="52" rx="8" fill="#fff2b2" stroke="#ff1e42" stroke-width="3.5"/>
+          <!-- Head -->
+          <ellipse cx="70" cy="98" rx="46" ry="40" fill="#fff2b2" stroke="#ff1e42" stroke-width="4"/>
+          <!-- Glowing Cosmic Eyes -->
+          <circle cx="53" cy="90" r="7" fill="#ff1e42"/>
+          <circle cx="53" cy="90" r="2.5" fill="#fff"/>
+          <circle cx="87" cy="90" r="7" fill="#ff1e42"/>
+          <circle cx="87" cy="90" r="2.5" fill="#fff"/>
+          <!-- Blush -->
+          <ellipse cx="40" cy="102" rx="7" ry="4" fill="#ff1e42" opacity="0.7"/>
+          <ellipse cx="100" cy="102" rx="7" ry="4" fill="#ff1e42" opacity="0.7"/>
+          <!-- Screaming YAHA Mouth -->
+          <ellipse cx="70" cy="112" rx="12" ry="15" fill="#7a091c" stroke="#070709" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <h2 class="font-eldritch-title text-3xl sm:text-5xl font-black text-white mb-4">
+        Veredicto Final: <span class="text-[#39ff14]">Usagi lo sabe todo</span>
+      </h2>
+
+      <div class="dossier-card p-6 md:p-8 max-w-3xl mx-auto mb-6">
+        <p class="font-dossier text-base sm:text-xl text-gray-200 leading-relaxed">
+          Usagi no está loco. Usagi miró directamente al abismo no-euclidiano, comprendió la absoluta futilidad de la existencia en un cosmos indiferente... y decidió responder gritando:
+        </p>
+        <p class="font-kawaii-display text-4xl sm:text-6xl font-bold text-[#ffe699] mt-4 tracking-wider drop-shadow-[0_0_15px_rgba(255,30,66,0.9)]">
+          "¡YAHA!"
+        </p>
+      </div>
+
+      <!-- Interactive Chaos Button -->
+      <button id="yahaBtn" onclick="triggerYahaChaos()" class="px-8 py-4 rounded-2xl bg-[#ff1e42] hover:bg-[#ff3b5c] active:scale-95 text-white font-kawaii-display text-xl sm:text-2xl font-bold shadow-[0_6px_0_#7a091c] transition cursor-pointer">
+        🔥 INVOCAR MODO ¡YAHA! 🔥
+      </button>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAVIGATION CONTROLS -->
+  <nav id="navControls" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 sm:gap-5 px-4 py-2.5 rounded-2xl bg-white/90 backdrop-blur-md border-2 border-[#ffb3c6] shadow-lg transition-colors duration-300">
+    <button id="prevBtn" onclick="changeSlide(-1)" class="px-3.5 py-2 rounded-xl font-kawaii-display font-bold text-sm sm:text-base bg-[#ffe3ec] text-[#ff5c8a] hover:bg-[#ffb3c6] hover:text-white disabled:opacity-40 transition cursor-pointer">
+      ◀ Anterior
+    </button>
+
+    <span id="slideCounter" class="font-dossier font-bold text-xs sm:text-sm text-[#4a3b42] min-w-[65px] text-center">
+      1 / 9
+    </span>
+
+    <button id="nextBtn" onclick="changeSlide(1)" class="px-3.5 py-2 rounded-xl font-kawaii-display font-bold text-sm sm:text-base bg-[#ff5c8a] text-white hover:bg-[#ff3b73] disabled:opacity-40 transition cursor-pointer">
+      Siguiente ▶
+    </button>
+  </nav>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const navControls = document.getElementById('navControls');
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function updateSlideUI() {
+      slides.forEach((slide, index) => {
+        if (index === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      const activeTheme = slides[currentSlide].getAttribute('data-theme');
+      const isVoid = activeTheme === 'void';
+
+      // Trigger dramatic screen shake on transition into Slide 4 (index 3)
+      if (currentSlide === 3) {
+        document.body.classList.remove('shake-once');
+        void document.body.offsetWidth; // trigger reflow
+        document.body.classList.add('shake-once');
+      }
+
+      // Update Global Theme (Kawaii vs Cosmic Void)
+      if (isVoid) {
+        document.body.classList.add('dark-mode');
+        document.body.style.backgroundColor = '#070709';
+        progressBar.style.backgroundColor = '#ff1e42';
+
+        // Restyle Bottom Nav for Void Mode
+        navControls.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 sm:gap-5 px-4 py-2.5 rounded-2xl bg-[#121218]/95 backdrop-blur-md border-2 border-[#ff1e42] shadow-[0_0_20px_rgba(255,30,66,0.3)] transition-colors duration-300';
+        slideCounter.className = 'font-dossier font-bold text-xs sm:text-sm text-[#39ff14] min-w-[65px] text-center';
+        prevBtn.className = 'px-3.5 py-2 rounded-xl font-dossier font-bold text-xs sm:text-sm bg-[#240910] text-[#ff1e42] border border-[#ff1e42]/50 hover:bg-[#ff1e42] hover:text-white disabled:opacity-30 transition cursor-pointer';
+        nextBtn.className = 'px-3.5 py-2 rounded-xl font-dossier font-bold text-xs sm:text-sm bg-[#ff1e42] text-white hover:bg-[#d90429] disabled:opacity-30 transition cursor-pointer';
+      } else {
+        document.body.classList.remove('dark-mode');
+        document.body.style.backgroundColor = '#fff5f8';
+        progressBar.style.backgroundColor = '#ff8fb1';
+
+        // Restyle Bottom Nav for Kawaii Mode
+        navControls.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 sm:gap-5 px-4 py-2.5 rounded-2xl bg-white/90 backdrop-blur-md border-2 border-[#ffb3c6] shadow-lg transition-colors duration-300';
+        slideCounter.className = 'font-dossier font-bold text-xs sm:text-sm text-[#4a3b42] min-w-[65px] text-center';
+        prevBtn.className = 'px-3.5 py-2 rounded-xl font-kawaii-display font-bold text-sm sm:text-base bg-[#ffe3ec] text-[#ff5c8a] hover:bg-[#ffb3c6] hover:text-white disabled:opacity-40 transition cursor-pointer';
+        nextBtn.className = 'px-3.5 py-2 rounded-xl font-kawaii-display font-bold text-sm sm:text-base bg-[#ff5c8a] text-white hover:bg-[#ff3b73] disabled:opacity-40 transition cursor-pointer';
+      }
+
+      // Update Progress Bar & Counter
+      const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+      slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+    }
+
+    function changeSlide(direction) {
+      const nextIndex = currentSlide + direction;
+      if (nextIndex >= 0 && nextIndex < totalSlides) {
+        currentSlide = nextIndex;
+        updateSlideUI();
+      }
+    }
+
+    // Keyboard Navigation (ArrowLeft, ArrowRight, Space)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        changeSlide(-1);
+      }
+    });
+
+    // Touch Swipe Support for Mobile/Tablet
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) changeSlide(1);
+        else changeSlide(-1);
+      }
+    }, { passive: true });
+
+    // Fun Interactive Eldritch-Kawaii Chaos Effect on Slide 9
+    function triggerYahaChaos() {
+      const container = document.getElementById('chaosContainer');
+      document.body.classList.remove('shake-once');
+      void document.body.offsetWidth;
+      document.body.classList.add('shake-once');
+
+      const items = ['¡YAHA!', '👁️', '🐙', '✨', '🍜', '💀', '🐰', 'UNA...', '🩸'];
+
+      for (let i = 0; i < 32; i++) {
+        const el = document.createElement('div');
+        const text = items[Math.floor(Math.random() * items.length)];
+        el.textContent = text;
+        el.style.position = 'absolute';
+        el.style.left = Math.random() * 95 + 'vw';
+        el.style.top = '-40px';
+        el.style.fontSize = (Math.random() * 22 + 16) + 'px';
+        el.style.fontWeight = 'bold';
+        el.style.fontFamily = "'Fredoka', 'Space Mono', sans-serif";
+        el.style.color = i % 2 === 0 ? '#ff1e42' : '#ffe699';
+        el.style.textShadow = '0 0 8px rgba(255,30,66,0.8)';
+        el.style.transition = `transform ${Math.random() * 1.5 + 1.2}s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 1.8s ease`;
+
+        container.appendChild(el);
+
+        requestAnimationFrame(() => {
+          const destY = window.innerHeight + 60;
+          const rot = (Math.random() - 0.5) * 360;
+          el.style.transform = `translateY(${destY}px) rotate(${rot}deg)`;
+          el.style.opacity = '0';
+        });
+
+        setTimeout(() => {
+          el.remove();
+        }, 2800);
+      }
+    }
+
+    // Initialize first slide
+    updateSlideUI();
+  </script>
+</body>
+</html>
