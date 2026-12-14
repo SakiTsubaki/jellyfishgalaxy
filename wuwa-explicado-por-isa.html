@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLARIS MAX // Guía Rápida de Wuthering Waves</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --max-black: #060709;
+      --max-surface: #0D1017;
+      --max-card: #131722;
+      --max-pill: rgba(255, 255, 255, 0.10);
+      --max-pill-hover: rgba(255, 255, 255, 0.18);
+      --wuwa-gold: #E5C170;
+      --wuwa-cyan: #56CCF2;
+      --wuwa-crimson: #F43F5E;
+      --wuwa-violet: #A78BFA;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--max-black);
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-editorial { font-family: 'Cinzel', Georgia, serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+    /* Viñetas cinematográficas estilo HBO Max / Max */
+    .hero-vignette-left {
+      background: linear-gradient(90deg, #060709 0%, rgba(6, 7, 9, 0.90) 36%, rgba(6, 7, 9, 0.38) 68%, rgba(6, 7, 9, 0.12) 100%);
+    }
+    .hero-vignette-bottom {
+      background: linear-gradient(0deg, #060709 0%, rgba(6, 7, 9, 0.94) 15%, rgba(6, 7, 9, 0.25) 55%, rgba(6, 7, 9, 0.72) 100%);
+    }
+
+    /* Números huecos gigantes estilo "TOP 10 SERIES HOY" */
+    .top10-outline-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1.6px rgba(255, 255, 255, 0.42);
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+    }
+    .top10-card-group:hover .top10-outline-text {
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.92);
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.25));
+    }
+
+    /* Píldoras estilo Max */
+    .max-pill {
+      background: var(--max-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      transition: all 0.22s ease;
+    }
+    .max-pill:hover {
+      background: var(--max-pill-hover);
+      color: #FFFFFF;
+    }
+    .max-pill-active {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid #FFFFFF;
+      color: #FFFFFF;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Botón principal estilo "ⓘ Ve a Series" */
+    .max-cta-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      transition: all 0.22s ease;
+    }
+    .max-cta-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.55);
+      transform: translateY(-1px);
+    }
+
+    /* Tarjetas de póster y episodio */
+    .stream-card {
+      background: linear-gradient(160deg, #151924 0%, #0B0D13 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .stream-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.9);
+    }
+    .stream-card-selected {
+      border: 2px solid #FFFFFF !important;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 20px 42px -10px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Contenedor de imagen personalizable (Click o arrastrar imagen) */
+    .custom-image-slot {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .custom-image-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease, opacity 0.35s ease;
+    }
+    .custom-image-slot img[src=""],
+    .custom-image-slot img:not([src]) {
+      opacity: 0;
+    }
+    .custom-image-slot:hover .slot-upload-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .custom-image-slot.drag-over {
+      outline: 2px dashed #56CCF2;
+      outline-offset: -4px;
+    }
+    .slot-upload-hint {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.2s ease;
+      background: rgba(6, 7, 9, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Diapositivas sin desbordar 100vh */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.992);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4.1rem 3.25rem 4.2rem 3.25rem;
+      overflow: hidden;
+    }
+    @media (max-width: 1024px) {
+      .slide {
+        padding: 4.1rem 1.25rem 4.5rem 1.25rem;
+        overflow-y: auto;
+        justify-content: flex-start;
+      }
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+      z-index: 10;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Ocultar botones de ayuda de carga en modo presentación limpio */
+    body.clean-cinema-mode .slot-upload-hint,
+    body.clean-cinema-mode .cinema-hide {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Input oculto global para cargar imágenes locales en cualquier espacio con un clic -->
+  <input type="file" id="globalImageInput" accept="image/*" class="hidden" />
+
+  <!-- =========================================================================
+       BARRA SUPERIOR ESTILO HBO MAX / MAX
+       ========================================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-5 sm:px-9 py-3 flex items-center justify-between bg-gradient-to-b from-[#060709]/95 via-[#060709]/75 to-transparent backdrop-blur-[4px]">
+    <!-- Izquierda: Marca + Navegación por Capítulos -->
+    <div class="flex items-center gap-5 lg:gap-7 overflow-x-auto no-scrollbar">
+      <button onclick="goToSlide(0)" class="flex items-center gap-2 shrink-0 cursor-pointer group text-left">
+        <div class="leading-none">
+          <span class="block text-[10px] font-extrabold tracking-[0.22em] text-white/90 uppercase">SOLARIS</span>
+          <span class="block text-lg sm:text-xl font-extrabold tracking-tight text-white -mt-0.5">max</span>
+        </div>
+        <span class="h-5 w-px bg-white/25 mx-1"></span>
+        <svg class="w-5 h-5 text-[#E5C170] group-hover:rotate-45 transition-transform duration-300" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+        </svg>
+      </button>
+
+      <!-- Pestañas de navegación -->
+      <nav id="topNavLinks" class="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm font-semibold whitespace-nowrap">
+        <button data-slide="0" class="nav-tab relative py-1.5 text-white transition cursor-pointer">
+          Inicio
+          <span class="nav-underline absolute bottom-0 left-0 right-0 h-[2.5px] bg-white rounded-full"></span>
+        </button>
+        <button data-slide="1" class="nav-tab relative py-1.5 text-white/65 hover:text-white transition cursor-pointer">
+          El Mundo
+          <span class="nav-underline hidden absolute bottom-0 left-0 right-0 h-[2.5px] bg-white rounded-full"></span>
+        </button>
+        <button data-slide="2" class="nav-tab relative py-1.5 text-white/65 hover:text-white transition cursor-pointer">
+          Las Reglas
+          <span class="nav-underline hidden absolute bottom-0 left-0 right-0 h-[2.5px] bg-white rounded-full"></span>
+        </button>
+        <button data-slide="3" class="nav-tab relative py-1.5 text-white/65 hover:text-white transition cursor-pointer">
+          Tacet Discords
+          <span class="nav-underline hidden absolute bottom-0 left-0 right-0 h-[2.5px] bg-white rounded-full"></span>
+        </button>
+        <button data-slide="4" class="nav-tab relative py-1.5 text-white/65 hover:text-white transition cursor-pointer">
+          Echoes
+          <span class="nav-underline hidden absolute bottom-0 left-0 right-0 h-[2.5px] bg-white rounded-full"></span>
+        </button>
+        <button data-slide="5" class="nav-tab relative py-1.5 text-white/65 hover:text-white transition cursor-pointer">
+          Rover &amp; Resonators
+          <span class="nav-underline hidden absolute bottom-0 left-0 right-0 h-[2.5px] bg-white rounded-full"></span>
+        </button>
+        <button data-slide="6" class="nav-tab relative py-1.5 text-white/65 hover:text-white transition cursor-pointer">
+          Lugares
+          <span class="nav-underline hidden absolute bottom-0 left-0 right-0 h-[2.5px] bg-white rounded-full"></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Derecha: Controles minimalistas estilo plataforma streaming -->
+    <div class="flex items-center gap-2.5 shrink-0 ml-3">
+      <!-- Icono Transmitir / Pantalla Completa (F) -->
+      <button id="fullscreenBtn" class="p-2 rounded-full hover:bg-white/10 text-white/85 hover:text-white transition cursor-pointer" title="Pantalla Completa (F)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6M2 20h.01"/>
+        </svg>
+      </button>
+
+      <!-- Icono Campana / Modo Cine Limpio -->
+      <button id="cinemaCleanBtn" class="p-2 rounded-full hover:bg-white/10 text-white/85 hover:text-white transition cursor-pointer relative" title="Ocultar/Mostrar botones de 'Cambiar imagen'">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/>
+        </svg>
+        <span id="cleanDotIndicator" class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[#56CCF2]"></span>
+      </button>
+
+      <!-- Avatar Rover -->
+      <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-[#38BDF8] via-[#818CF8] to-[#E5C170] p-[1.5px] shrink-0" title="Rover">
+        <div class="w-full h-full rounded-full bg-[#0D1017] flex items-center justify-center text-[11px] font-bold text-white">
+          R
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       CONTENEDOR PRINCIPAL DE DIAPOSITIVAS
+       ========================================================================= -->
+  <main class="relative w-full h-full overflow-hidden">
+
+    <!-- =======================================================================
+         SLIDE 1: INICIO — ¿QUÉ ES WUTHERING WAVES (WUWA)?
+         ======================================================================= -->
+    <section id="slide-0" class="slide active !p-0">
+      <div class="custom-image-slot absolute inset-0 w-full h-full" data-slot="hero-main" style="background: radial-gradient(circle at 74% 38%, #242C3D 0%, #10141E 48%, #060709 100%);" onclick="triggerSlotUpload('hero-main')">
+        <!-- PON AQUÍ TU IMAGEN PRINCIPAL DE WUTHERING WAVES (16:9) -->
+        <img id="img-hero-main" src="" alt="Wuthering Waves Banner" />
+
+        <!-- Decoración sutil mientras no subes tu imagen -->
+        <div id="placeholder-hero-main" class="absolute inset-0 pointer-events-none flex items-center justify-end pr-12 sm:pr-24 opacity-35">
+          <svg class="w-[420px] h-[420px] text-white/25" viewBox="0 0 400 400" fill="none">
+            <circle cx="220" cy="180" r="145" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5"/>
+            <circle cx="220" cy="180" r="102" stroke="#E5C170" stroke-width="1.2"/>
+            <polygon points="220,55 234,166 345,180 234,194 220,305 206,194 95,180 206,166" fill="rgba(229,193,112,0.12)" stroke="#E5C170" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <div class="hero-vignette-left absolute inset-0 pointer-events-none"></div>
+        <div class="hero-vignette-bottom absolute inset-0 pointer-events-none"></div>
+
+        <div class="slot-upload-hint cinema-hide absolute top-16 right-8 z-20 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white flex items-center gap-2">
+          <span>+ Cambiar imagen Hero 16:9 (o arrastra aquí)</span>
+        </div>
+      </div>
+
+      <!-- Contenido Editorial Izquierdo -->
+      <div class="relative z-20 px-6 sm:px-14 lg:px-20 max-w-4xl mt-auto mb-16 sm:mb-20 pointer-events-none">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.22em] text-[#E5C170] uppercase">
+            KURO GAMES
+          </span>
+          <span class="text-[10px] sm:text-xs font-semibold tracking-[0.22em] text-white/70 uppercase">
+            GUÍA PARA PRINCIPIANTES
+          </span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-6xl md:text-[62px] font-bold text-white leading-[1.03] tracking-wide uppercase drop-shadow-lg mb-4">
+          ¿QUÉ ES<br/>
+          <span class="text-white/95">WUTHERING WAVES?</span>
+        </h1>
+
+        <!-- Fila de metadatos estilo Max -->
+        <div class="flex flex-wrap items-center gap-2.5 mb-4 text-xs sm:text-sm">
+          <span class="px-2.5 py-0.5 rounded bg-white text-[#060709] font-extrabold text-xs tracking-tight">
+            Action RPG
+          </span>
+          <span class="px-2 py-0.5 rounded border border-white/60 text-[11px] font-bold text-white/90">
+            Free-to-Play
+          </span>
+          <span class="text-white/80 font-medium">
+            7 Capítulos
+          </span>
+          <span class="px-1.5 py-0.5 rounded bg-white/15 border border-white/25 text-[10px] font-mono-tech font-bold text-white">
+            PC &bull; PS5 &bull; Móvil
+          </span>
+        </div>
+
+        <!-- Explicación clara y directa -->
+        <p class="text-white/85 text-sm sm:text-base leading-relaxed max-w-2xl mb-4 font-normal">
+          <strong class="text-white">Wuthering Waves (WuWa)</strong> es un videojuego RPG de acción y mundo abierto ambientado en un planeta futurista llamado <strong class="text-[#E5C170]">Solaris-3</strong>. La humanidad reconstruye sus ciudades tras un desastre global, y toda la magia, los monstruos y la tecnología funcionan a través del <strong class="text-[#56CCF2]">sonido y las frecuencias</strong>.
+        </p>
+
+        <!-- 3 Píldoras resumen rápidas -->
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-white">
+            🌍 Mundo abierto post-apocalíptico
+          </span>
+          <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#56CCF2]">
+            ⚔️ Combate rápido con Echoes
+          </span>
+          <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#E5C170]">
+            🧭 Historia y exploración libre
+          </span>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="flex flex-wrap items-center gap-3.5 pointer-events-auto">
+          <button onclick="goToSlide(1)" class="max-cta-btn inline-flex items-center gap-2.5 px-6 py-3 rounded-lg text-sm sm:text-base font-bold cursor-pointer">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"/>
+            </svg>
+            <span>Explorar Capítulo 1</span>
+          </button>
+
+          <button onclick="triggerSlotUpload('hero-main')" class="cinema-hide px-4 py-3 rounded-lg bg-black/55 hover:bg-white/15 border border-white/20 text-xs sm:text-sm font-semibold text-white/85 hover:text-white transition cursor-pointer">
+            + Cambiar imagen Hero 16:9
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 2: EL MUNDO — SOLARIS-3 Y THE LAMENT
+         ======================================================================= -->
+    <section id="slide-1" class="slide">
+      <div class="max-w-7xl mx-auto w-full">
+        <!-- Fila de píldoras interactivas estilo Max -->
+        <div class="flex flex-wrap items-center gap-2.5 mb-5">
+          <button data-world="0" class="world-pill max-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
+            1. Solaris-3
+          </button>
+          <button data-world="1" class="world-pill max-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+            2. The Lament
+          </button>
+          <button data-world="2" class="world-pill max-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+            3. Tacetite &amp; Waveworn
+          </button>
+          <button data-world="3" class="world-pill max-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+            4. Tacet Fields
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Tarjeta Principal Explicativa (7 cols) -->
+          <div class="lg:col-span-7 stream-card rounded-xl p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span id="worldEyebrow" class="text-xs font-extrabold tracking-[0.2em] text-[#E5C170] uppercase">
+                  CAPÍTULO 01 // EL PLANETA DEL JUEGO
+                </span>
+                <span id="worldBadge" class="px-2.5 py-0.5 rounded bg-white text-[#060709] text-[11px] font-extrabold">
+                  SOLARIS-3
+                </span>
+              </div>
+
+              <h2 id="worldTitle" class="font-editorial text-2xl sm:text-3xl font-bold text-white mb-2.5">
+                ¿Cómo es el mundo de Solaris-3?
+              </h2>
+
+              <p id="worldLead" class="text-white/85 text-sm sm:text-base leading-relaxed">
+                <strong class="text-white">Solaris-3</strong> es el planeta donde ocurre toda la historia (el tercer planeta de su sistema solar, parecido a la Tierra). Antes era un mundo moderno y próspero, pero tras sufrir varios cataclismos, la humanidad tuvo que levantarse desde las ruinas creando ciudades fortificadas con tecnología súper avanzada.
+              </p>
+            </div>
+
+            <!-- 3 Puntos clave fáciles de entender -->
+            <div id="worldPointsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                <span class="text-[11px] font-mono-tech font-bold text-[#56CCF2] block mb-1">PAISAJES</span>
+                <h4 class="text-sm font-bold text-white mb-1">Ruinas y Naturaleza</h4>
+                <p class="text-xs text-white/75 leading-relaxed">
+                  Verás autopistas rotas cubiertas de pasto junto a edificios futuristas brillantes.
+                </p>
+              </div>
+
+              <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                <span class="text-[11px] font-mono-tech font-bold text-[#E5C170] block mb-1">CIELOS RAROS</span>
+                <h4 class="text-sm font-bold text-white mb-1">Mares en el Cielo</h4>
+                <p class="text-xs text-white/75 leading-relaxed">
+                  En el horizonte flotan océanos de energía suspendidos en el aire llamados <em>Etheric Sea</em>.
+                </p>
+              </div>
+
+              <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                <span class="text-[11px] font-mono-tech font-bold text-[#F43F5E] block mb-1">SUPERVIVENCIA</span>
+                <h4 class="text-sm font-bold text-white mb-1">Ciudades Seguras</h4>
+                <p class="text-xs text-white/75 leading-relaxed">
+                  La gente vive protegida dentro de grandes urbes mientras los exploradores salen al exterior.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Espacio de Imagen Lateral Personalizable (5 cols) -->
+          <div class="lg:col-span-5 stream-card rounded-xl overflow-hidden flex flex-col">
+            <div class="custom-image-slot flex-1 min-h-[260px]" data-slot="world-banner" style="background: linear-gradient(160deg, #1E293B 0%, #090C12 100%);" onclick="triggerSlotUpload('world-banner')">
+              <!-- PON AQUÍ TU IMAGEN DE SOLARIS-3 O THE LAMENT -->
+              <img id="img-world-banner" src="" alt="Solaris-3 y The Lament" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D1017] via-transparent to-black/35 pointer-events-none"></div>
+              <span id="worldVisualTag" class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-black/75 border border-white/25 text-[11px] font-bold text-white">
+                Solaris-3 // Mundo Abierto
+              </span>
+              <div class="slot-upload-hint cinema-hide absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-semibold text-white">
+                + Subir imagen
+              </div>
+              <div class="absolute bottom-3.5 left-4 right-4 pointer-events-none">
+                <div id="worldCaptionTitle" class="font-editorial text-base font-bold text-white">
+                  Un mundo hermoso pero peligroso
+                </div>
+                <div id="worldCaptionSub" class="text-xs text-white/70 mt-0.5">
+                  Usa las 4 píldoras de arriba para explorar cada fenómeno
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 3: LAS REGLAS — ¿CÓMO FUNCIONA ESTE MUNDO? (FRECUENCIAS)
+         ======================================================================= -->
+    <section id="slide-2" class="slide">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 gap-3">
+          <div>
+            <span class="text-xs font-extrabold tracking-[0.2em] text-[#56CCF2] uppercase">
+              CAPÍTULO 02 // LA REGLA DE ORO DE WUWA
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-white mt-1">
+              ¿Cómo funciona este mundo? Todo es Frecuencia
+            </h2>
+          </div>
+
+          <!-- 3 Botones sencillos solicitados -->
+          <div class="flex flex-wrap gap-2">
+            <button data-freq="normal" class="freq-btn max-pill-active px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+              Todo en orden (Frecuencia normal)
+            </button>
+            <button data-freq="broken" class="freq-btn max-pill px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+              Monstruos (Frecuencia rota)
+            </button>
+            <button data-freq="hero" class="freq-btn max-pill px-4 py-2 rounded-full text-xs font-bold cursor-pointer">
+              Héroes (Resonadores)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Explicación súper simple (5 cols) -->
+          <div class="lg:col-span-5 stream-card rounded-xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <span class="px-2.5 py-0.5 rounded bg-[#56CCF2] text-[#060709] text-xs font-extrabold">
+                VIBRACIONES Y SONIDO
+              </span>
+              <h3 class="font-editorial text-xl sm:text-2xl font-bold text-white">
+                En Solaris-3, todo tiene su propia "nota musical"
+              </h3>
+              <p class="text-white/80 text-sm leading-relaxed">
+                Imagina que cada piedra, cada gota de lluvia, cada persona y cada recuerdo emite una vibración invisible llamada <strong class="text-white">Frequency (Frecuencia)</strong>.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-white/80">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#56CCF2] font-bold">●</span>
+                  <span>Si las frecuencias están <strong class="text-white">en armonía</strong>, el mundo funciona con normalidad.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#F43F5E] font-bold">●</span>
+                  <span>Si las frecuencias <strong class="text-white">se rompen y mezclan sin control</strong>, nacen monstruos.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#E5C170] font-bold">●</span>
+                  <span>Quienes aprenden a <strong class="text-white">controlar esas ondas</strong> ganan superpoderes.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-lg p-3.5 text-xs text-white/75">
+              💡 <strong class="text-white">Dato clave:</strong> Por eso en WuWa las armas, los menús y los poderes tienen nombres musicales como <em>Resonance</em>, <em>Concerto</em>, <em>Forte</em> y <em>Echo</em>.
+            </div>
+          </div>
+
+          <!-- Osciloscopio Visual Limpio y Fácil de Leer (7 cols) -->
+          <div class="lg:col-span-7 stream-card rounded-xl p-5 flex flex-col justify-between space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-mono-tech font-bold text-white/60 uppercase">VISOR DE ONDAS EN VIVO</span>
+                <h4 id="oscTitle" class="text-base sm:text-lg font-bold text-[#56CCF2]">
+                  Todo en orden (Frecuencia normal)
+                </h4>
+              </div>
+              <span id="oscBadge" class="px-3 py-1 rounded-full bg-[#56CCF2]/15 border border-[#56CCF2]/40 font-mono-tech text-xs font-bold text-[#56CCF2]">
+                ONDA ESTABLE
+              </span>
+            </div>
+
+            <!-- Canvas del Osciloscopio -->
+            <div class="relative w-full h-52 sm:h-60 rounded-xl bg-[#060709] border border-white/15 overflow-hidden">
+              <canvas id="freqCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- Descripción clara debajo del osciloscopio -->
+            <p id="oscDesc" class="text-xs sm:text-sm text-white/85 leading-relaxed bg-white/5 rounded-lg p-3.5 border border-white/10">
+              Las ondas viajan suaves y ordenadas. El clima es estable, la gravedad funciona bien y la gente puede vivir tranquila en sus ciudades.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 4: AMENAZAS — ¿QUÉ ES UNA TACET DISCORD (TD)? (TOP 4 MAX STYLE)
+         ======================================================================= -->
+    <section id="slide-3" class="slide">
+      <div class="max-w-7xl mx-auto w-full">
+        <!-- Encabezado estilo "TOP 10 SERIES HOY" -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div class="flex items-center gap-4">
+            <span class="top10-outline-text text-4xl sm:text-5xl select-none">TOP 4</span>
+            <div class="leading-tight text-xs sm:text-sm font-extrabold tracking-[0.22em] text-white uppercase">
+              TACET DISCORDS<br/>LOS MONSTRUOS DEL JUEGO
+            </div>
+          </div>
+          <span class="text-xs text-white/70">
+            Son monstruos hechos de frecuencias rotas que devoran energía &bull; Clic en cada tarjeta para ver detalles
+          </span>
+        </div>
+
+        <!-- Fila de 4 Pósters Verticales 2:3 con Números Huecos Gigantes (1 a 4) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-4">
+          <!-- 1. Common Class -->
+          <div onclick="selectTdClass(0)" id="td-card-0" class="top10-card-group stream-card stream-card-selected rounded-xl p-2.5 cursor-pointer flex items-end relative">
+            <span class="top10-outline-text text-7xl sm:text-8xl mr-1 mb-1 select-none">1</span>
+            <div class="custom-image-slot flex-1 aspect-[2/3] max-h-52 rounded-lg overflow-hidden relative" data-slot="td-poster-1" style="background: linear-gradient(160deg, #1F2937 0%, #090C12 100%);" onclick="event.stopPropagation(); triggerSlotUpload('td-poster-1')">
+              <img id="img-td-poster-1" src="" alt="Common Class TD" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent pointer-events-none"></div>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-white text-[#060709] text-[10px] font-extrabold">Cost 1</span>
+              <span class="absolute top-2 right-2 text-white/80 font-bold text-xs">⋮</span>
+              <div class="absolute bottom-2 left-2.5 right-2.5 pointer-events-none">
+                <div class="font-editorial text-xs sm:text-sm font-bold text-white leading-tight">COMMON CLASS</div>
+                <div class="text-[10px] text-white/75">Criaturas menores</div>
+              </div>
+              <div class="slot-upload-hint cinema-hide absolute inset-x-2 top-8 py-1 rounded text-center text-[10px] font-bold text-white">
+                + Póster 2:3
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Elite Class -->
+          <div onclick="selectTdClass(1)" id="td-card-1" class="top10-card-group stream-card rounded-xl p-2.5 cursor-pointer flex items-end relative">
+            <span class="top10-outline-text text-7xl sm:text-8xl mr-1 mb-1 select-none">2</span>
+            <div class="custom-image-slot flex-1 aspect-[2/3] max-h-52 rounded-lg overflow-hidden relative" data-slot="td-poster-2" style="background: linear-gradient(160deg, #1E3A5F 0%, #09101A 100%);" onclick="event.stopPropagation(); triggerSlotUpload('td-poster-2')">
+              <img id="img-td-poster-2" src="" alt="Elite Class TD" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent pointer-events-none"></div>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#56CCF2] text-[#060709] text-[10px] font-extrabold">Cost 3</span>
+              <span class="absolute top-2 right-2 text-white/80 font-bold text-xs">⋮</span>
+              <div class="absolute bottom-2 left-2.5 right-2.5 pointer-events-none">
+                <div class="font-editorial text-xs sm:text-sm font-bold text-white leading-tight">ELITE CLASS</div>
+                <div class="text-[10px] text-white/75">Bestias guardianas</div>
+              </div>
+              <div class="slot-upload-hint cinema-hide absolute inset-x-2 top-8 py-1 rounded text-center text-[10px] font-bold text-white">
+                + Póster 2:3
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Overlord Class -->
+          <div onclick="selectTdClass(2)" id="td-card-2" class="top10-card-group stream-card rounded-xl p-2.5 cursor-pointer flex items-end relative">
+            <span class="top10-outline-text text-7xl sm:text-8xl mr-1 mb-1 select-none">3</span>
+            <div class="custom-image-slot flex-1 aspect-[2/3] max-h-52 rounded-lg overflow-hidden relative" data-slot="td-poster-3" style="background: linear-gradient(160deg, #3B284D 0%, #0D0914 100%);" onclick="event.stopPropagation(); triggerSlotUpload('td-poster-3')">
+              <img id="img-td-poster-3" src="" alt="Overlord Class TD" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent pointer-events-none"></div>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#E5C170] text-[#060709] text-[10px] font-extrabold">Cost 4</span>
+              <span class="absolute top-2 right-2 text-white/80 font-bold text-xs">⋮</span>
+              <div class="absolute bottom-2 left-2.5 right-2.5 pointer-events-none">
+                <div class="font-editorial text-xs sm:text-sm font-bold text-white leading-tight">OVERLORD CLASS</div>
+                <div class="text-[10px] text-white/75">Jefes de zona</div>
+              </div>
+              <div class="slot-upload-hint cinema-hide absolute inset-x-2 top-8 py-1 rounded text-center text-[10px] font-bold text-white">
+                + Póster 2:3
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Calamity Class / Threnodians -->
+          <div onclick="selectTdClass(3)" id="td-card-3" class="top10-card-group stream-card rounded-xl p-2.5 cursor-pointer flex items-end relative">
+            <span class="top10-outline-text text-7xl sm:text-8xl mr-1 mb-1 select-none">4</span>
+            <div class="custom-image-slot flex-1 aspect-[2/3] max-h-52 rounded-lg overflow-hidden relative" data-slot="td-poster-4" style="background: linear-gradient(160deg, #4C1D29 0%, #12070A 100%);" onclick="event.stopPropagation(); triggerSlotUpload('td-poster-4')">
+              <img id="img-td-poster-4" src="" alt="Calamity Class Threnodians" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent pointer-events-none"></div>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#F43F5E] text-white text-[10px] font-extrabold">Jefe Final</span>
+              <span class="absolute top-2 right-2 text-white/80 font-bold text-xs">⋮</span>
+              <div class="absolute bottom-2 left-2.5 right-2.5 pointer-events-none">
+                <div class="font-editorial text-xs sm:text-sm font-bold text-white leading-tight">CALAMITY CLASS</div>
+                <div class="text-[10px] text-white/75">Threnodians</div>
+              </div>
+              <div class="slot-upload-hint cinema-hide absolute inset-x-2 top-8 py-1 rounded text-center text-[10px] font-bold text-white">
+                + Póster 2:3
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel inferior dinámico con la explicación de cada clase -->
+        <div class="stream-card rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="tdBadge" class="px-2.5 py-0.5 rounded bg-white text-[#060709] text-xs font-extrabold">#1 COMMON CLASS (COST 1)</span>
+              <h3 id="tdTitle" class="font-editorial text-lg sm:text-2xl font-bold text-white">
+                Common Class: Criaturas pequeñas de patrulla
+              </h3>
+            </div>
+            <p id="tdDesc" class="text-white/80 text-xs sm:text-sm leading-relaxed max-w-4xl">
+              Son las <strong class="text-white">Tacet Discords</strong> más comunes que te encuentras explorando el mapa (como lobos, aves o pequeños gólems de sonido). Nacen en los <strong class="text-[#56CCF2]">Tacet Fields</strong> y suelen atacar en grupo.
+            </p>
+          </div>
+          <div class="shrink-0 bg-white/5 border border-white/15 rounded-lg px-4 py-2.5 text-xs">
+            <span class="text-white/55 block text-[10px]">EJEMPLOS EN EL JUEGO</span>
+            <span id="tdExamples" class="text-[#E5C170] font-bold mt-0.5 block">Gulpuff, Hoartoise, Zig Zag</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 5: ECHOES — ¿QUÉ SON LOS ECHOES Y EL PANGU TERMINAL?
+         ======================================================================= -->
+    <section id="slide-4" class="slide">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="mb-5">
+          <span class="text-xs font-extrabold tracking-[0.2em] text-[#56CCF2] uppercase">
+            CAPÍTULO 04 // LA MECÁNICA MÁS ICÓNICA DE WUWA
+          </span>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-white mt-1">
+            ¿Qué son los Echoes y el Pangu Terminal?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Flujo visual de 3 pasos + Explicación (7 cols) -->
+          <div class="lg:col-span-7 stream-card rounded-xl p-6 flex flex-col justify-between space-y-5">
+            <p class="text-white/85 text-sm sm:text-base leading-relaxed">
+              Cuando derrotas a una <strong class="text-white">Tacet Discord</strong> en combate, muchas veces deja flotando su silueta brillante: eso es un <strong class="text-[#56CCF2]">Echo (Eco)</strong>. Puedes capturarlo con tu calabaza tecnológica llamada <strong class="text-[#E5C170]">Pangu Terminal</strong> y usarlo a tu favor.
+            </p>
+
+            <!-- Flujo de 3 Pasos -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-4 relative">
+                <span class="px-2 py-0.5 rounded bg-[#F43F5E] text-white font-mono-tech text-[11px] font-bold">PASO 1</span>
+                <h3 class="text-base font-bold text-white mt-2 mb-1">Derrotar al TD</h3>
+                <p class="text-xs text-white/75 leading-relaxed">
+                  Vences al monstruo en el mapa o en un jefe de zona y aparece su silueta dorada o azul.
+                </p>
+              </div>
+
+              <div class="bg-white/5 border border-white/10 rounded-xl p-4 relative">
+                <span class="px-2 py-0.5 rounded bg-[#E5C170] text-[#060709] font-mono-tech text-[11px] font-bold">PASO 2</span>
+                <h3 class="text-base font-bold text-white mt-2 mb-1">Absorber con Pangu Terminal</h3>
+                <p class="text-xs text-white/75 leading-relaxed">
+                  Tu dispositivo en la cintura (la calabaza) escanea y guarda esa frecuencia como un <strong>Echo</strong>.
+                </p>
+              </div>
+
+              <div class="bg-white/5 border border-white/10 rounded-xl p-4 relative">
+                <span class="px-2 py-0.5 rounded bg-[#56CCF2] text-[#060709] font-mono-tech text-[11px] font-bold">PASO 3</span>
+                <h3 class="text-base font-bold text-white mt-2 mb-1">Invocar o Transformarte</h3>
+                <p class="text-xs text-white/75 leading-relaxed">
+                  Los equipas para subir tus estadísticas y en batalla puedes invocarlos o transformarte en ellos.
+                </p>
+              </div>
+            </div>
+
+            <!-- Usos cotidianos y en combate -->
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+              <div>
+                <strong class="text-white block">¿Para qué más sirven en el mundo?</strong>
+                <span class="text-white/75">Además de pelear, te ayudan a planear por el aire, correr más rápido o ayudar en trabajos de la ciudad.</span>
+              </div>
+              <span class="shrink-0 px-3 py-1.5 rounded-lg bg-[#56CCF2]/15 border border-[#56CCF2]/40 text-[#56CCF2] font-bold text-xs">
+                Coleccionables + Equipo
+              </span>
+            </div>
+          </div>
+
+          <!-- Tarjeta Editable de Echoes / Pangu Terminal (5 cols) -->
+          <div class="lg:col-span-5 stream-card rounded-xl overflow-hidden flex flex-col">
+            <div class="custom-image-slot flex-1 min-h-[260px]" data-slot="echo-showcase" style="background: linear-gradient(160deg, #16303D 0%, #080C12 100%);" onclick="triggerSlotUpload('echo-showcase')">
+              <!-- PON AQUÍ TU IMAGEN DE UN ECHO O DEL PANGU TERMINAL -->
+              <img id="img-echo-showcase" src="" alt="Echoes y Pangu Terminal" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D1017] via-transparent to-black/30 pointer-events-none"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#56CCF2] text-[#060709] text-[11px] font-extrabold">
+                PANGU TERMINAL // ECHO
+              </span>
+              <div class="slot-upload-hint cinema-hide absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-semibold text-white">
+                + Subir imagen Echo
+              </div>
+              <div class="absolute bottom-3.5 left-4 right-4 pointer-events-none">
+                <div class="font-editorial text-base font-bold text-white">¡Usa el poder de los jefes!</div>
+                <div class="text-xs text-white/75 mt-0.5">Transformarte en Crownless o Dreamless en mitad de un combo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 6: PROTAGONISTAS — ¿QUIÉN ES EL ROVER Y QUÉ SON LOS RESONATORS?
+         ======================================================================= -->
+    <section id="slide-5" class="slide">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="mb-5">
+          <span class="text-xs font-extrabold tracking-[0.2em] text-[#E5C170] uppercase">
+            CAPÍTULO 05 // PROTAGONISTA, HÉROES Y GUARDIANES
+          </span>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-white mt-1">
+            ¿Quién es el Rover y qué son los Resonators?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Tarjeta Izquierda: El Rover (5 cols) -->
+          <div class="lg:col-span-5 stream-card stream-card-selected rounded-xl overflow-hidden flex flex-col">
+            <div class="custom-image-slot h-48 sm:h-52 w-full" data-slot="rover-portrait" style="background: linear-gradient(135deg, #2B261B 0%, #090A0F 100%);" onclick="triggerSlotUpload('rover-portrait')">
+              <!-- PON AQUÍ TU IMAGEN DEL ROVER (MASCULINO O FEMENINO) -->
+              <img id="img-rover-portrait" src="" alt="Rover Protagonista" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D1017] via-transparent to-black/30 pointer-events-none"></div>
+              <span class="absolute top-3 left-4 px-2.5 py-0.5 rounded bg-[#E5C170] text-[#060709] text-[11px] font-extrabold">
+                PROTAGONISTA // ROVER
+              </span>
+              <div class="slot-upload-hint cinema-hide absolute top-3 right-4 px-3 py-1 rounded-full text-[11px] font-semibold text-white">
+                + Subir imagen Rover
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="font-editorial text-xl sm:text-2xl font-bold text-white mb-1.5">
+                  El Rover (El Errante)
+                </h3>
+                <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
+                  Es tu personaje principal. Despierta en Solaris-3 <strong class="text-white">sin recuerdos de su pasado</strong>, pero rápidamente demuestra tener habilidades imposibles para cualquier humano normal:
+                </p>
+              </div>
+              <ul class="space-y-1.5 text-xs text-white/85 bg-white/5 p-3.5 rounded-lg border border-white/10">
+                <li>✨ <strong class="text-[#E5C170]">Absorbe Echoes sin límite</strong> y sin necesidad de terminal.</li>
+                <li>⚡ <strong class="text-[#56CCF2]">Cambia de elemento</strong> (Spectro, Havoc, Aero...) a voluntad.</li>
+                <li>🐉 <strong class="text-white">Conexión directa</strong> con los dioses guardianes del mundo.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tarjeta Derecha: Resonators + Tacet Mark + Sentinels (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+            <!-- Resonators & Tacet Mark -->
+            <div class="stream-card rounded-xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-[#56CCF2] text-[#060709] text-xs font-extrabold">
+                  LOS PERSONAJES JUGABLES
+                </span>
+                <span class="font-mono-tech text-xs text-white/60">TACET MARK &amp; FORTE</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl font-bold text-white">
+                ¿Qué son los Resonators?
+              </h3>
+              <p class="text-white/80 text-xs sm:text-sm leading-relaxed">
+                Son humanos especiales capaces de sintonizar con las frecuencias de la naturaleza y usar poderes elementales (fuego, hielo, rayo, viento, luz u oscuridad). Todos tienen una marca brillante con forma de estrella llamada <strong class="text-[#56CCF2]">Tacet Mark</strong> en alguna parte de su cuerpo (en la mano, cuello, espalda o lengua) que brilla al usar su poder (<strong class="text-white">Forte</strong>).
+              </p>
+            </div>
+
+            <!-- Sentinels (Como Jué) -->
+            <div class="stream-card rounded-xl p-5 flex flex-col sm:flex-row items-center gap-4">
+              <div class="custom-image-slot w-full sm:w-40 h-32 rounded-lg shrink-0" data-slot="sentinel-mini" style="background: linear-gradient(135deg, #1A333D 0%, #090D12 100%);" onclick="triggerSlotUpload('sentinel-mini')">
+                <!-- PON AQUÍ TU IMAGEN DE JUÉ / SENTINEL -->
+                <img id="img-sentinel-mini" src="" alt="Sentinel Jué" />
+                <div class="slot-upload-hint cinema-hide absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white text-center p-1">
+                  + Imagen Sentinel
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-mono-tech font-bold text-[#E5C170] uppercase">GUARDIANES ANCESTRALES</span>
+                <h4 class="font-editorial text-lg font-bold text-white">
+                  Los Sentinels (Como el dragón Jué)
+                </h4>
+                <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
+                  Son seres divinos milenarios que protegen cada nación. Por ejemplo, <strong class="text-[#E5C170]">Jué</strong> es el dragón guardián que guía y protege la región de Huanglong, ayudando a mantener el tiempo y el clima estables para que la gente sobreviva.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 7: LUGARES — LOS DIFERENTES LUGARES Y FACCIONES DE SOLARIS-3
+         ======================================================================= -->
+    <section id="slide-6" class="slide">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="flex flex-wrap items-end justify-between mb-4 gap-2">
+          <div>
+            <span class="text-xs font-extrabold tracking-[0.2em] text-[#56CCF2] uppercase">
+              CAPÍTULO 06 // TOUR POR EL MAPA
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-white mt-0.5">
+              Los diferentes lugares y grupos de Solaris-3
+            </h2>
+          </div>
+          <span class="text-xs text-white/65">
+            Clic en cada póster para subir tu imagen (2:3)
+          </span>
+        </div>
+
+        <!-- 4 Tarjetas 2:3 Editables -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 1. Huanglong & Jinzhou -->
+          <div class="stream-card rounded-xl overflow-hidden flex flex-col">
+            <div class="custom-image-slot aspect-[16/10] sm:aspect-[4/3] w-full" data-slot="place-huanglong" style="background: linear-gradient(160deg, #1E3238 0%, #090D12 100%);" onclick="triggerSlotUpload('place-huanglong')">
+              <img id="img-place-huanglong" src="" alt="Huanglong y Jinzhou" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D1017] via-transparent to-black/25 pointer-events-none"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#56CCF2] text-[#060709] text-[10px] font-extrabold">
+                Nación Inicial
+              </span>
+              <div class="slot-upload-hint cinema-hide absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold text-white">
+                + Imagen
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <h3 class="font-editorial text-base sm:text-lg font-bold text-white">Huanglong &amp; Jinzhou</h3>
+                <p class="text-xs text-white/75 leading-relaxed mt-1">
+                  Ciudad fortaleza de estilo oriental y ciencia ficción. Es la primera frontera protegida por el dragón <strong class="text-[#E5C170]">Jué</strong> frente a los ataques de monstruos.
+                </p>
+              </div>
+              <span class="text-[11px] font-mono-tech text-[#56CCF2]">📍 Punto de partida del Rover</span>
+            </div>
+          </div>
+
+          <!-- 2. Rinascita & Ragunna -->
+          <div class="stream-card rounded-xl overflow-hidden flex flex-col">
+            <div class="custom-image-slot aspect-[16/10] sm:aspect-[4/3] w-full" data-slot="place-rinascita" style="background: linear-gradient(160deg, #3A2C1D 0%, #0D0A08 100%);" onclick="triggerSlotUpload('place-rinascita')">
+              <img id="img-place-rinascita" src="" alt="Rinascita y Ragunna" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D1017] via-transparent to-black/25 pointer-events-none"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#E5C170] text-[#060709] text-[10px] font-extrabold">
+                Nación Isleña
+              </span>
+              <div class="slot-upload-hint cinema-hide absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold text-white">
+                + Imagen
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <h3 class="font-editorial text-base sm:text-lg font-bold text-white">Rinascita &amp; Ragunna</h3>
+                <p class="text-xs text-white/75 leading-relaxed mt-1">
+                  Archipiélago festivo de estética europea y artística donde los humanos y los <strong class="text-white">Echoes</strong> conviven de forma pacífica como compañeros diarios.
+                </p>
+              </div>
+              <span class="text-[11px] font-mono-tech text-[#E5C170]">🎭 Carnavales, arte y Echoes</span>
+            </div>
+          </div>
+
+          <!-- 3. The Black Shores -->
+          <div class="stream-card rounded-xl overflow-hidden flex flex-col">
+            <div class="custom-image-slot aspect-[16/10] sm:aspect-[4/3] w-full" data-slot="place-blackshores" style="background: linear-gradient(160deg, #1E253D 0%, #080A12 100%);" onclick="triggerSlotUpload('place-blackshores')">
+              <img id="img-place-blackshores" src="" alt="The Black Shores" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D1017] via-transparent to-black/25 pointer-events-none"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-white text-[#060709] text-[10px] font-extrabold">
+                Organización Secreta
+              </span>
+              <div class="slot-upload-hint cinema-hide absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold text-white">
+                + Imagen
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <h3 class="font-editorial text-base sm:text-lg font-bold text-white">The Black Shores</h3>
+                <p class="text-xs text-white/75 leading-relaxed mt-1">
+                  Una isla oculta en la niebla habitada por científicos y héroes que vigilan todo el planeta para predecir cuándo ocurrirá el próximo <strong class="text-white">Lament</strong>.
+                </p>
+              </div>
+              <span class="text-[11px] font-mono-tech text-white/80">🌐 Aliados globales del Rover</span>
+            </div>
+          </div>
+
+          <!-- 4. Fractsidus -->
+          <div class="stream-card rounded-xl overflow-hidden flex flex-col">
+            <div class="custom-image-slot aspect-[16/10] sm:aspect-[4/3] w-full" data-slot="place-fractsidus" style="background: linear-gradient(160deg, #3D1922 0%, #0D0608 100%);" onclick="triggerSlotUpload('place-fractsidus')">
+              <img id="img-place-fractsidus" src="" alt="Fractsidus" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D1017] via-transparent to-black/25 pointer-events-none"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#F43F5E] text-white text-[10px] font-extrabold">
+                Los Villanos
+              </span>
+              <div class="slot-upload-hint cinema-hide absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-bold text-white">
+                + Imagen
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <h3 class="font-editorial text-base sm:text-lg font-bold text-white">Fractsidus</h3>
+                <p class="text-xs text-white/75 leading-relaxed mt-1">
+                  Un culto misterioso de Resonadores rebeldes (como Scar o Phrolova) que buscan provocar nuevos <strong class="text-white">Lamentos</strong> para forzar una evolución extrema.
+                </p>
+              </div>
+              <span class="text-[11px] font-mono-tech text-[#F43F5E]">⚠️ Antagonistas principales</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       PUNTOS DE PAGINACIÓN INFERIORES (ESTILO MAX)
+       ========================================================================= -->
+  <footer class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-4 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15">
+    <button id="prevBtn" class="text-white/70 hover:text-white disabled:opacity-25 cursor-pointer transition p-1" aria-label="Anterior">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+      </svg>
+    </button>
+
+    <div id="carouselDots" class="flex items-center gap-2.5"></div>
+
+    <button id="nextBtn" class="text-white/70 hover:text-white disabled:opacity-25 cursor-pointer transition p-1" aria-label="Siguiente">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+      </svg>
+    </button>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. NAVEGACIÓN PRINCIPAL, PUNTOS DE CARRUSEL Y ATAJOS DE TECLADO
+    // =========================================================================
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const carouselDots = document.getElementById('carouselDots');
+    const navTabs = document.querySelectorAll('.nav-tab');
+
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', `Ir a diapositiva ${i + 1}`);
+      dot.addEventListener('click', () => goToSlide(i));
+      carouselDots.appendChild(dot);
+    }
+
+    function updateNavigationUI() {
+      const dots = carouselDots.querySelectorAll('button');
+      dots.forEach((dot, idx) => {
+        dot.className = idx === currentSlide
+          ? 'w-2.5 h-2.5 rounded-full bg-white scale-110 transition-all cursor-pointer'
+          : 'w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all cursor-pointer';
+      });
+
+      navTabs.forEach((tab, idx) => {
+        const underline = tab.querySelector('.nav-underline');
+        if (idx === currentSlide) {
+          tab.className = 'nav-tab relative py-1.5 text-white font-bold transition cursor-pointer';
+          if (underline) underline.classList.remove('hidden');
+        } else {
+          tab.className = 'nav-tab relative py-1.5 text-white/60 hover:text-white font-semibold transition cursor-pointer';
+          if (underline) underline.classList.add('hidden');
+        }
+      });
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      updateNavigationUI();
+      if (currentSlide === 2) resizeOscCanvas();
+    }
+
+    navTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        goToSlide(parseInt(tab.getAttribute('data-slide'), 10));
+      });
+    });
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    document.getElementById('fullscreenBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // Modo Cine Limpio (Campana: oculta etiquetas "+ Cambiar imagen")
+    const cinemaCleanBtn = document.getElementById('cinemaCleanBtn');
+    const cleanDotIndicator = document.getElementById('cleanDotIndicator');
+    cinemaCleanBtn.addEventListener('click', () => {
+      document.body.classList.toggle('clean-cinema-mode');
+      const isClean = document.body.classList.contains('clean-cinema-mode');
+      cleanDotIndicator.style.backgroundColor = isClean ? '#E5C170' : '#56CCF2';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key.toLowerCase() === 'f') {
+        document.getElementById('fullscreenBtn').click();
+      } else if (e.key >= '1' && e.key <= '7') {
+        goToSlide(parseInt(e.key, 10) - 1);
+      }
+    });
+
+    updateNavigationUI();
+
+    // =========================================================================
+    // 2. SISTEMA DE CARGA DE IMÁGENES (CLIC Y DRAG-AND-DROP EN CADA SLOT)
+    // =========================================================================
+    const globalImageInput = document.getElementById('globalImageInput');
+    let activeImageSlotId = null;
+
+    function applyImageToSlot(slotId, dataUrl) {
+      const imgEl = document.getElementById(`img-${slotId}`);
+      if (imgEl) {
+        imgEl.src = dataUrl;
+        imgEl.style.opacity = '1';
+      }
+      const placeholderEl = document.getElementById(`placeholder-${slotId}`);
+      if (placeholderEl) placeholderEl.style.display = 'none';
+    }
+
+    function triggerSlotUpload(slotId) {
+      activeImageSlotId = slotId;
+      globalImageInput.value = '';
+      globalImageInput.click();
+    }
+
+    globalImageInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !activeImageSlotId) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => applyImageToSlot(activeImageSlotId, ev.target.result);
+      reader.readAsDataURL(file);
+    });
+
+    document.querySelectorAll('.custom-image-slot').forEach((slot) => {
+      const slotId = slot.getAttribute('data-slot');
+      if (!slotId) return;
+
+      slot.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        slot.classList.add('drag-over');
+      });
+      slot.addEventListener('dragleave', () => {
+        slot.classList.remove('drag-over');
+      });
+      slot.addEventListener('drop', (e) => {
+        e.preventDefault();
+        slot.classList.remove('drag-over');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => applyImageToSlot(slotId, ev.target.result);
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // =========================================================================
+    // 3. SLIDE 2: PÍLDORAS INTERACTIVAS DE SOLARIS-3 Y THE LAMENT
+    // =========================================================================
+    const worldTabsData = [
+      {
+        eyebrow: 'CAPÍTULO 01 // EL PLANETA DEL JUEGO',
+        badge: 'SOLARIS-3',
+        title: '¿Cómo es el mundo de Solaris-3?',
+        lead: 'Solaris-3 es el planeta donde ocurre toda la historia (parecido a la Tierra del futuro). Antes era un mundo moderno y próspero, pero tras sufrir varios cataclismos, la humanidad reconstruyó ciudades fortificadas con tecnología súper avanzada.',
+        tag: 'Solaris-3 // Mundo Abierto',
+        capTitle: 'Un mundo hermoso pero peligroso',
+        capSub: 'Usa las 4 píldoras de arriba para explorar cada fenómeno',
+        points: [
+          { label: 'PAISAJES', color: '#56CCF2', title: 'Ruinas y Naturaleza', text: 'Verás autopistas rotas cubiertas de pasto junto a edificios futuristas brillantes.' },
+          { label: 'CIELOS RAROS', color: '#E5C170', title: 'Mares en el Cielo', text: 'En el horizonte flotan océanos de energía suspendidos en el aire llamados Etheric Sea.' },
+          { label: 'SUPERVIVENCIA', color: '#F43F5E', title: 'Ciudades Seguras', text: 'La gente vive protegida dentro de grandes urbes mientras los exploradores salen al exterior.' }
+        ]
+      },
+      {
+        eyebrow: 'CAPÍTULO 01 // EL CATACLISMO',
+        badge: 'THE LAMENT',
+        title: '¿Qué fue The Lament?',
+        lead: 'The Lament fue una serie de desastres gigantescos provocados por ondas de sonido y energía destructiva. Cambió la gravedad, alteró el clima del planeta y destruyó gran parte de la civilización antigua.',
+        tag: 'The Lament // Cataclismo Sonoro',
+        capTitle: 'Cuando el sonido rompió el mundo',
+        capSub: 'La humanidad lleva siglos recuperándose de este evento',
+        points: [
+          { label: 'GRAVEDAD', color: '#56CCF2', title: 'Rocas Flotantes', text: 'En muchas zonas del mapa verás piedras, autos y edificios flotando en el aire.' },
+          { label: 'CLIMA RARO', color: '#E5C170', title: 'Retroact Rain', text: 'A veces llueve hacia arriba y las gotas muestran escenas del pasado como hologramas.' },
+          { label: 'NUEVA ERA', color: '#F43F5E', title: 'Tecnología Adaptada', text: 'Los humanos aprendieron a usar la energía del desastre para crear armas y ciudades.' }
+        ]
+      },
+      {
+        eyebrow: 'CAPÍTULO 01 // RECURSOS Y ANOMALÍAS',
+        badge: 'TACETITE & WAVEWORN',
+        title: 'Tacetite y Fenómenos Waveworn',
+        lead: 'Tras The Lament aparecieron fenómenos extraños llamados Waveworn Phenomena y un mineral negro con líneas doradas llamado Tacetite, que absorbe y conduce frecuencias.',
+        tag: 'Tacetite // Mineral Clave',
+        capTitle: 'El mineral que impulsa la tecnología',
+        capSub: 'Sin Tacetite no existirían las armas de los héroes',
+        points: [
+          { label: 'MINERAL', color: '#E5C170', title: 'Tacetite', text: 'Se usa para fabricar espadas, pistolas y dispositivos tecnológicos como el Pangu Terminal.' },
+          { label: 'FENÓMENOS', color: '#56CCF2', title: 'Waveworn', text: 'Son distorsiones del espacio y el sonido que aparecen después de una tormenta de Lament.' },
+          { label: 'ENERGÍA', color: '#F43F5E', title: 'Combustible Limpio', text: 'Las ciudades modernas usan cristales de Tacetite para iluminarse y defenderse.' }
+        ]
+      },
+      {
+        eyebrow: 'CAPÍTULO 01 // ZONAS DE PELIGRO',
+        badge: 'TACET FIELDS',
+        title: '¿Qué son los Tacet Fields?',
+        lead: 'Los Tacet Fields son zonas distorsionadas del mapa donde la energía quedó atrapada después de un Lament. Se reconocen fácilmente porque tienen una grieta gigante en el cielo con forma de estrella.',
+        tag: 'Tacet Fields // Zonas de Combate',
+        capTitle: 'Grietas de energía donde nacen monstruos',
+        capSub: 'En el juego son puntos clave para conseguir materiales y Echoes',
+        points: [
+          { label: 'SEÑAL VISUAL', color: '#F43F5E', title: 'Cielo Invertido', text: 'Al entrar en un Tacet Field, el cielo cambia de color y aparece una marca brillante arriba.' },
+          { label: 'PELIGRO', color: '#E5C170', title: 'Nido de Monstruos', text: 'De esa energía caótica nacen continuamente las Tacet Discords.' },
+          { label: 'RECOMPENSA', color: '#56CCF2', title: 'Purificación', text: 'Al limpiar un Tacet Field ganas materiales para mejorar tus Echoes y personajes.' }
+        ]
+      }
+    ];
+
+    document.querySelectorAll('.world-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const idx = parseInt(pill.getAttribute('data-world'), 10);
+        const info = worldTabsData[idx];
+        document.querySelectorAll('.world-pill').forEach((p, i) => {
+          p.className = i === idx
+            ? 'world-pill max-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold cursor-pointer'
+            : 'world-pill max-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer';
+        });
+
+        document.getElementById('worldEyebrow').textContent = info.eyebrow;
+        document.getElementById('worldBadge').textContent = info.badge;
+        document.getElementById('worldTitle').textContent = info.title;
+        document.getElementById('worldLead').textContent = info.lead;
+        document.getElementById('worldVisualTag').textContent = info.tag;
+        document.getElementById('worldCaptionTitle').textContent = info.capTitle;
+        document.getElementById('worldCaptionSub').textContent = info.capSub;
+
+        document.getElementById('worldPointsGrid').innerHTML = info.points.map((pt) => `
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+            <span class="text-[11px] font-mono-tech font-bold block mb-1" style="color:${pt.color}">${pt.label}</span>
+            <h4 class="text-sm font-bold text-white mb-1">${pt.title}</h4>
+            <p class="text-xs text-white/75 leading-relaxed">${pt.text}</p>
+          </div>
+        `).join('');
+      });
+    });
+
+    // =========================================================================
+    // 4. SLIDE 3: OSCILOSCOPIO VISUAL LIMPIO (3 MODOS SENCILLOS)
+    // =========================================================================
+    const freqModes = {
+      normal: {
+        title: 'Todo en orden (Frecuencia normal)',
+        badge: 'ONDA ESTABLE',
+        color: '#56CCF2',
+        desc: 'Las ondas viajan suaves y ordenadas. El clima es estable, la gravedad funciona bien y la gente puede vivir tranquila en sus ciudades.'
+      },
+      broken: {
+        title: 'Monstruos (Frecuencia rota)',
+        badge: 'CAOS / TACET DISCORD',
+        color: '#F43F5E',
+        desc: 'Cuando las vibraciones chocan y se desordenan, la onda se vuelve errática y agresiva. De esa energía rota nacen los monstruos (Tacet Discords).'
+      },
+      hero: {
+        title: 'Héroes (Resonadores)',
+        badge: 'PODER CONTROLADO',
+        color: '#E5C170',
+        desc: 'Los Resonadores amplifican y armonizan las ondas con precisión. Así transforman las vibraciones del ambiente en ataques elementales súper fuertes.'
+      }
+    };
+
+    let currentOscMode = 'normal';
+    const freqCanvas = document.getElementById('freqCanvas');
+    const freqCtx = freqCanvas ? freqCanvas.getContext('2d') : null;
+    let oscPhase = 0;
+
+    function resizeOscCanvas() {
+      if (!freqCanvas) return;
+      const rect = freqCanvas.parentElement.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        freqCanvas.width = rect.width;
+        freqCanvas.height = rect.height;
+      }
+    }
+    window.addEventListener('resize', resizeOscCanvas);
+    resizeOscCanvas();
+
+    function drawOscilloscope() {
+      if (freqCtx && freqCanvas.width > 0) {
+        const w = freqCanvas.width;
+        const h = freqCanvas.height;
+        const midY = h / 2;
+
+        freqCtx.clearRect(0, 0, w, h);
+
+        // Cuadrícula sutil
+        freqCtx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        freqCtx.lineWidth = 1;
+        for (let x = 0; x < w; x += 48) {
+          freqCtx.beginPath();
+          freqCtx.moveTo(x, 0);
+          freqCtx.lineTo(x, h);
+          freqCtx.stroke();
+        }
+        freqCtx.beginPath();
+        freqCtx.moveTo(0, midY);
+        freqCtx.lineTo(w, midY);
+        freqCtx.stroke();
+
+        // Onda principal según modo
+        const modeInfo = freqModes[currentOscMode];
+        freqCtx.strokeStyle = modeInfo.color;
+        freqCtx.lineWidth = 3;
+        freqCtx.shadowBlur = 14;
+        freqCtx.shadowColor = modeInfo.color;
+        freqCtx.beginPath();
+
+        for (let x = 0; x < w; x += 3) {
+          let y = midY;
+          if (currentOscMode === 'normal') {
+            y = midY + Math.sin(x * 0.02 + oscPhase) * 34;
+          } else if (currentOscMode === 'broken') {
+            const spike = Math.sin(x * 0.09 + oscPhase * 2.4) * 32 + Math.cos(x * 0.23 - oscPhase * 3.1) * 24;
+            y = midY + spike;
+          } else if (currentOscMode === 'hero') {
+            const harmonic = Math.sin(x * 0.028 + oscPhase * 1.4) * 42 + Math.sin(x * 0.056 + oscPhase * 1.4) * 16;
+            y = midY + harmonic;
+          }
+          if (x === 0) freqCtx.moveTo(x, y);
+          else freqCtx.lineTo(x, y);
+        }
+        freqCtx.stroke();
+        freqCtx.shadowBlur = 0;
+      }
+
+      oscPhase += 0.05;
+      requestAnimationFrame(drawOscilloscope);
+    }
+    requestAnimationFrame(drawOscilloscope);
+
+    document.querySelectorAll('.freq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-freq');
+        currentOscMode = mode;
+        const info = freqModes[mode];
+
+        document.querySelectorAll('.freq-btn').forEach((b) => {
+          b.className = b.getAttribute('data-freq') === mode
+            ? 'freq-btn max-pill-active px-4 py-2 rounded-full text-xs font-bold cursor-pointer'
+            : 'freq-btn max-pill px-4 py-2 rounded-full text-xs font-bold cursor-pointer';
+        });
+
+        const oscTitle = document.getElementById('oscTitle');
+        const oscBadge = document.getElementById('oscBadge');
+        oscTitle.textContent = info.title;
+        oscTitle.style.color = info.color;
+        oscBadge.textContent = info.badge;
+        oscBadge.style.color = info.color;
+        oscBadge.style.borderColor = info.color;
+        document.getElementById('oscDesc').textContent = info.desc;
+      });
+    });
+
+    // =========================================================================
+    // 5. SLIDE 4: TOP 4 TACET DISCORDS (CLASES DE MONSTRUOS)
+    // =========================================================================
+    const tdClassesData = [
+      {
+        badge: '#1 COMMON CLASS (COST 1)',
+        title: 'Common Class: Criaturas pequeñas de patrulla',
+        desc: 'Son las Tacet Discords más comunes que te encuentras explorando el mapa (como lobos, aves o pequeños gólems de sonido). Nacen en los Tacet Fields y suelen atacar en grupo.',
+        examples: 'Gulpuff, Hoartoise, Zig Zag'
+      },
+      {
+        badge: '#2 ELITE CLASS (COST 3)',
+        title: 'Elite Class: Bestias grandes y peligrosas',
+        desc: 'Monstruos mucho más fuertes y resistentes que protegen ruinas importantes o zonas de recursos. Sus ataques tienen más alcance y sus Echoes dan bonificaciones muy útiles.',
+        examples: 'Tambourinist, Chasm Guardian, Havoc Dreadmane'
+      },
+      {
+        badge: '#3 OVERLORD CLASS (COST 4)',
+        title: 'Overlord Class: Jefes de cada región',
+        desc: 'Son jefes poderosos que dominan una zona entera del mapa. Tienen diseños impresionantes (como caballeros oscuros o dragones mecánicos) y al capturar su Echo puedes transformarte en ellos.',
+        examples: 'Crownless, Inferno Rider, Mourning Aix'
+      },
+      {
+        badge: '#4 CALAMITY CLASS / THRENODIANS',
+        title: 'Calamity Class & Threnodians: Amenazas de historia',
+        desc: 'Los monstruos más colosales y peligrosos de Solaris-3. Los Threnodians son gigantescas entidades nacidas de grandes catástrofes que comandan ejércitos de Tacet Discords.',
+        examples: 'Dreamless, Jué (Desafío), Ovathrax, Leviathan'
+      }
+    ];
+
+    function selectTdClass(idx) {
+      const info = tdClassesData[idx];
+      for (let i = 0; i < 4; i++) {
+        const card = document.getElementById(`td-card-${i}`);
+        if (i === idx) card.classList.add('stream-card-selected');
+        else card.classList.remove('stream-card-selected');
+      }
+      document.getElementById('tdBadge').textContent = info.badge;
+      document.getElementById('tdTitle').textContent = info.title;
+      document.getElementById('tdDesc').textContent = info.desc;
+      document.getElementById('tdExamples').textContent = info.examples;
+    }
+  </script>
+</body>
+</html>
