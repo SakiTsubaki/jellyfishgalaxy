@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anatomía Imposible & Pixeles de Silicona — Nikke y la Psique Femenina</title>
+  <!-- Google Fonts: Pixel/Display + Sans moderna redondeada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Press+Start+2P&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconografía Y2K / Cyber -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y TOKENS KAWAII CYBERPUNK
+       ========================================================================== */
+    :root {
+      --bg-void: #140c24;
+      --bg-card: rgba(28, 17, 50, 0.82);
+      --bg-card-solid: #1c1132;
+      --neon-pink: #ff6ec7;
+      --neon-pink-soft: rgba(255, 110, 199, 0.18);
+      --neon-cyan: #00f5d4;
+      --neon-cyan-soft: rgba(0, 245, 212, 0.16);
+      --neon-yellow: #fee440;
+      --neon-purple: #9b5de5;
+      --text-main: #fdf8ff;
+      --text-muted: #d2c4e8;
+      --border-pink: 2px solid #ff6ec7;
+      --border-cyan: 2px solid #00f5d4;
+      --shadow-pink: 5px 5px 0px #ff6ec7;
+      --shadow-cyan: 5px 5px 0px #00f5d4;
+      --font-pixel: 'Press Start 2P', monospace;
+      --font-display: 'Orbitron', sans-serif;
+      --font-body: 'Quicksand', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      /* Cuadrícula retro cyber-kawaii de fondo */
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255, 110, 199, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 245, 212, 0.14) 0%, transparent 45%),
+        linear-gradient(rgba(255, 110, 199, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 212, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Efecto sutil de scanlines CRT */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.12) 0px,
+        rgba(0, 0, 0, 0.12) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ==========================================================================
+       BARRA SUPERIOR Y PROGRESO
+       ========================================================================== */
+    .top-hud {
+      width: 100%;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 110, 199, 0.25);
+      background: rgba(20, 12, 36, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-pixel);
+      font-size: 0.68rem;
+      color: var(--neon-cyan);
+      letter-spacing: 0.5px;
+    }
+
+    .hud-badge {
+      background: var(--neon-pink);
+      color: #140c24;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.62rem;
+    }
+
+    .progress-wrapper {
+      flex: 1;
+      max-width: 420px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px var(--neon-pink);
+    }
+
+    .hud-controls-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slide-counter {
+      font-family: var(--font-pixel);
+      font-size: 0.72rem;
+      color: var(--neon-pink);
+      background: var(--bg-card-solid);
+      padding: 6px 12px;
+      border: 2px solid var(--neon-pink);
+      border-radius: 10px;
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL DE DIAPOSITIVAS
+       ========================================================================== */
+    .deck-viewport {
+      flex: 1;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      animation: slideEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes slideEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       TIPOGRAFÍA, GLITCH Y STICKERS KAWAII
+       ========================================================================== */
+    .kawaii-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-pixel);
+      font-size: 0.65rem;
+      color: #140c24;
+      background: var(--neon-cyan);
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 3px 3px 0px var(--neon-pink);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.3vw, 2.65rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .slide-title span.pink {
+      color: var(--neon-pink);
+      text-shadow: 0 0 18px rgba(255, 110, 199, 0.45);
+    }
+
+    .slide-title span.cyan {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 18px rgba(0, 245, 212, 0.45);
+    }
+
+    /* Efecto Glitch sutil en título principal */
+    .glitch-title {
+      position: relative;
+      display: inline-block;
+      animation: glitchSkew 4s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitchSkew {
+      0%, 92%, 100% { transform: skew(0deg); text-shadow: 3px 0 var(--neon-cyan), -3px 0 var(--neon-pink); }
+      94% { transform: skew(2deg); text-shadow: -4px 0 var(--neon-cyan), 4px 0 var(--neon-pink); }
+      96% { transform: skew(-2deg); text-shadow: 4px 0 var(--neon-yellow), -3px 0 var(--neon-pink); }
+    }
+
+    /* Tarjetas Neo-Brutalistas Dark Glass */
+    .cyber-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: var(--border-pink);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-pink);
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cyber-card.cyan {
+      border: var(--border-cyan);
+      box-shadow: var(--shadow-cyan);
+    }
+
+    .cyber-card.yellow {
+      border: 2px solid var(--neon-yellow);
+      box-shadow: 5px 5px 0px var(--neon-yellow);
+    }
+
+    .cyber-card:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    .card-heading {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--neon-cyan);
+    }
+
+    .cyber-card .card-heading.pink-head {
+      color: var(--neon-pink);
+    }
+
+    .cyber-card .card-heading.yellow-head {
+      color: var(--neon-yellow);
+    }
+
+    .card-text {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .card-text strong {
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    .card-text strong.pink {
+      color: var(--neon-pink);
+    }
+
+    /* Botones Neo-Brutalistas */
+    .btn-cyber {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 2px solid #140c24;
+      background: linear-gradient(135deg, var(--neon-pink), #ff94d6);
+      color: #140c24;
+      box-shadow: 4px 4px 0px var(--neon-cyan);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+    }
+
+    .btn-cyber:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--neon-cyan);
+    }
+
+    .btn-cyber:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--neon-cyan);
+    }
+
+    .btn-cyber.secondary {
+      background: var(--bg-card-solid);
+      color: var(--neon-cyan);
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 3px 3px 0px var(--neon-pink);
+      padding: 9px 15px;
+      font-size: 0.85rem;
+    }
+
+    .btn-cyber.secondary:hover {
+      background: rgba(0, 245, 212, 0.15);
+    }
+
+    /* ==========================================================================
+       LAYOUTS ESPECÍFICOS DE CADA DIAPOSITIVA (BENTO GRIDS & INTERACTIVOS)
+       ========================================================================== */
+    /* Slide 1: Portada */
+    .hero-box {
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 28px;
+      background: var(--bg-card);
+      border: 3px solid var(--neon-pink);
+      border-radius: 28px;
+      box-shadow: 8px 8px 0px var(--neon-cyan);
+      position: relative;
+    }
+
+    .sticker-float {
+      position: absolute;
+      font-size: 1.5rem;
+      background: var(--bg-card-solid);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 3px 3px 0px var(--neon-pink);
+      animation: bobble 3s ease-in-out infinite;
+    }
+
+    .sticker-tl { top: -20px; left: -16px; }
+    .sticker-tr { top: -20px; right: -16px; animation-delay: 0.8s; border-color: var(--neon-pink); box-shadow: 3px 3px 0px var(--neon-cyan); }
+    .sticker-bl { bottom: -18px; left: 24px; animation-delay: 1.4s; font-size: 1.2rem; }
+
+    @keyframes bobble {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(5deg); }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 18px auto 30px;
+      line-height: 1.55;
+    }
+
+    /* Bento Grids */
+    .bento-2col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .bento-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .bento-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    /* Slide 2: Simulador visual de Jiggle Physics & Pantalla Vertical */
+    .phone-mockup {
+      background: #0d0718;
+      border: 3px solid var(--neon-cyan);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 6px 6px 0px var(--neon-pink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 90px;
+      height: 14px;
+      background: #1c1132;
+      border-radius: 999px;
+      border: 1px solid var(--neon-pink);
+      margin-bottom: 10px;
+    }
+
+    .jiggle-demo-stage {
+      width: 100%;
+      padding: 16px;
+      background: radial-gradient(circle, rgba(255,110,199,0.2) 0%, transparent 70%);
+      border: 1px dashed var(--neon-pink);
+      border-radius: 16px;
+      margin: 8px 0;
+    }
+
+    .jiggle-spheres {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .sphere {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff94d6, var(--neon-pink));
+      border: 2px solid #fff;
+      box-shadow: 0 0 15px var(--neon-pink);
+      transition: transform 0.2s;
+    }
+
+    .jiggle-active .sphere {
+      animation: jellyBounce 0.35s infinite alternate ease-in-out;
+    }
+
+    .jiggle-active .sphere:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    @keyframes jellyBounce {
+      0% { transform: scale(1, 1) translateY(0); }
+      50% { transform: scale(1.16, 0.84) translateY(6px); }
+      100% { transform: scale(0.88, 1.14) translateY(-6px); }
+    }
+
+    /* Slide 3: Comparador SVG Interactivo Real vs Nikke */
+    .anatomy-toggle-box {
+      margin-top: 14px;
+      background: rgba(13, 7, 24, 0.75);
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .toggle-pills {
+      display: inline-flex;
+      background: #140c24;
+      border: 2px solid var(--neon-pink);
+      border-radius: 999px;
+      padding: 3px;
+      margin-bottom: 10px;
+    }
+
+    .toggle-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .toggle-pill.active {
+      background: var(--neon-pink);
+      color: #140c24;
+    }
+
+    /* Slide 6: Termómetro Interactivo de Realismo vs Fantasía */
+    .thermometer-panel {
+      background: var(--bg-card);
+      border: 3px solid var(--neon-cyan);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 7px 7px 0px var(--neon-pink);
+    }
+
+    .mode-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .mode-btn {
+      background: #140c24;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+      padding: 14px 12px;
+      border-radius: 16px;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      border-color: var(--neon-pink);
+      background: rgba(255, 110, 199, 0.2);
+      box-shadow: 4px 4px 0px var(--neon-cyan);
+      color: var(--neon-yellow);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .metric-item {
+      background: rgba(20, 12, 36, 0.85);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .metric-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      width: 50%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+    }
+
+    .verdict-banner {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(254, 228, 64, 0.12);
+      border: 2px dashed var(--neon-yellow);
+      color: var(--neon-yellow);
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Listas estilizadas */
+    .cyber-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .cyber-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .cyber-list li i {
+      color: var(--neon-pink);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       BARRA INFERIOR DE NAVEGACIÓN
+       ========================================================================== */
+    .bottom-nav {
+      width: 100%;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(20, 12, 36, 0.9);
+      border-top: 1px solid rgba(0, 245, 212, 0.25);
+      z-index: 50;
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid var(--neon-cyan);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      background: var(--neon-pink);
+      box-shadow: 0 0 10px var(--neon-pink);
+      transform: scale(1.25);
+    }
+
+    .key-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd {
+      background: #261745;
+      border: 1px solid var(--neon-cyan);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      color: var(--neon-cyan);
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDAD MÓVIL Y TABLET
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .bento-2col,
+      .bento-3col,
+      .bento-equal,
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-selector {
+        grid-template-columns: 1fr;
+      }
+
+      .key-hint,
+      .hud-brand span.hide-mobile {
+        display: none;
+      }
+
+      .deck-viewport {
+        padding: 16px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HUD SUPERIOR -->
+  <header class="top-hud">
+    <div class="hud-brand">
+      <span class="hud-badge">★ PARTY DECK</span>
+      <span class="hide-mobile">NIKKE.EXE // ANÁLISIS CRÍTICO</span>
+    </div>
+
+    <div class="progress-wrapper" title="Progreso de la presentación">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="hud-controls-top">
+      <div class="slide-counter" id="slideCounter">01 / 07</div>
+      <button class="btn-cyber secondary" id="fullscreenBtn" title="Pantalla Completa">
+        <i class="fa-solid fa-expand"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ÁREA DE DIAPOSITIVAS -->
+  <main class="deck-viewport">
+
+    <!-- ==================== SLIDE 1: PORTADA ==================== -->
+    <section class="slide active" data-slide="1">
+      <div class="hero-box">
+        <div class="sticker-float sticker-tl">💖</div>
+        <div class="sticker-float sticker-tr">⚡</div>
+        <div class="sticker-float sticker-bl">👾</div>
+
+        <div class="kawaii-tag">
+          <i class="fa-solid fa-sparkles"></i> POWERPOINT PARTY EDITION // 2026
+        </div>
+
+        <h1 class="slide-title glitch-title" style="font-size: clamp(1.85rem, 3.8vw, 3.1rem);">
+          ANATOMÍA IMPOSIBLE &amp; <span class="pink">PIXELES DE SILICONA</span>
+        </h1>
+
+        <h2 style="font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.5rem); color: var(--neon-cyan); margin-top: 8px;">
+          El fenómeno <em>Goddess of Victory: Nikke</em> y su impacto en la psique femenina
+        </h2>
+
+        <p class="hero-subtitle">
+          ¿Por qué la física desaparece cuando hay microtransacciones de por medio, y qué pasa en la mente de las mujeres reales cuando la fantasía digital se vuelve el estándar visual?
+        </p>
+
+        <button class="btn-cyber" id="startBtn">
+          <i class="fa-solid fa-play"></i> INICIAR ANÁLISIS
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: LA FÓRMULA NIKKE ==================== -->
+    <section class="slide" data-slide="2">
+      <div class="kawaii-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> 01 // LA FÓRMULA VISUAL</div>
+      <h2 class="slide-title">El Diseño en <span class="pink">Nikke</span>: Estética sobre Lógica</h2>
+
+      <div class="bento-2col">
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="cyber-card">
+            <h3 class="card-heading pink-head"><i class="fa-solid fa-pen-nib"></i> El sello de Shift Up (Hyung-tae Kim)</h3>
+            <p class="card-text">
+              Reconocido por proporciones hiperbólicas: torsos alargados, <strong>cinturas microscópicas</strong> imposibles de sostener órganos internos y un busto/cadera masivos diseñados para maximizar el contraste silueta-pantalla.
+            </p>
+          </div>
+
+          <div class="cyber-card cyan">
+            <h3 class="card-heading"><i class="fa-solid fa-mobile-screen-button"></i> Retención en Pantalla Vertical</h3>
+            <p class="card-text">
+              Al ser un <em>shooter</em> móvil pensado para jugarse con una sola mano, el personaje ocupa el centro visual. El <strong class="pink">fan service</strong> y las físicas de rebote (<em>jiggle physics</em>) al disparar funcionan como ancla dopaminérgica inmediata, sacrificando cualquier lógica táctica o armadura real.
+            </p>
+          </div>
+        </div>
+
+        <!-- Simulador visual interactivo de Jiggle Physics -->
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <span style="font-family: var(--font-pixel); font-size: 0.62rem; color: var(--neon-cyan);">SIMULADOR DE MOTOR FÍSICO</span>
+
+          <div class="jiggle-demo-stage" id="jiggleStage">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">Física de gelatina en combate:</p>
+            <div class="jiggle-spheres">
+              <div class="sphere"></div>
+              <div class="sphere"></div>
+            </div>
+            <p id="jiggleStatus" style="font-family: var(--font-display); font-size: 0.82rem; color: var(--neon-yellow); font-weight: 700;">
+              ESTADO: REPOSO ESTÁTICO
+            </p>
+          </div>
+
+          <button class="btn-cyber secondary" id="toggleJiggleBtn" style="width: 100%; justify-content: center;">
+            <i class="fa-solid fa-crosshairs"></i> ACTIVAR MODO DISPARO
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: 3 PILARES + DIAGRAMA ==================== -->
+    <section class="slide" data-slide="3">
+      <div class="kawaii-tag"><i class="fa-solid fa-coins"></i> 02 // INGENIERÍA DEL DESEO</div>
+      <h2 class="slide-title">¿Por Qué Son Tan <span class="cyan">Irreales</span>? (Diseño + Gacha)</h2>
+
+      <div class="bento-3col">
+        <!-- Pilar 1 -->
+        <div class="cyber-card">
+          <h3 class="card-heading pink-head"><i class="fa-solid fa-gem"></i> 1. Economía Gacha</h3>
+          <p class="card-text">
+            La hipersexualización es el motor financiero principal. Los <strong>banners limitados</strong> y las <em>skins</em> cosméticas de hasta <strong class="pink">$60 USD</strong> monetizan el apego visual y el coleccionismo impulsivo mucho más que las estadísticas de combate.
+          </p>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="cyber-card cyan">
+          <h3 class="card-heading"><i class="fa-solid fa-video"></i> 2. Male Gaze Digital</h3>
+          <p class="card-text">
+            La cámara en tercera persona está posicionada deliberadamente <strong>desde atrás y en contrapicado</strong>. El encuadre transforma una mecánica de cobertura militar en un escaparate anatómico constante.
+          </p>
+        </div>
+
+        <!-- Pilar 3 + Mini Diagrama Interactivo -->
+        <div class="cyber-card yellow">
+          <h3 class="card-heading yellow-head"><i class="fa-solid fa-bone"></i> 3. Desconexión Biomecánica</h3>
+          <p class="card-text" style="font-size: 0.94rem;">
+            Gravedad inexistente, cero soporte estructural y una relación cintura-busto que colapsaría una columna vertebral real.
+          </p>
+
+          <div class="anatomy-toggle-box">
+            <div class="toggle-pills">
+              <button class="toggle-pill active" data-anatomy="real">BIOLOGÍA REAL</button>
+              <button class="toggle-pill" data-anatomy="nikke">PROPORCIÓN NIKKE</button>
+            </div>
+            <!-- SVG Comparativo -->
+            <svg id="anatomySvg" viewBox="0 0 220 115" width="100%" height="95" aria-label="Comparativa anatómica">
+              <!-- Eje de columna -->
+              <line x1="65" y1="12" x2="65" y2="105" stroke="#00f5d4" stroke-width="2" stroke-dasharray="3 3" />
+              <!-- Silueta torso -->
+              <path id="torsoShape" d="M45,20 Q65,18 85,20 L80,55 Q65,58 50,55 L42,95 L88,95 L80,55" fill="rgba(0, 245, 212, 0.22)" stroke="#00f5d4" stroke-width="2.5" />
+              <!-- Busto -->
+              <circle id="bustLeft" cx="55" cy="40" r="10" fill="#ff6ec7" opacity="0.85" />
+              <circle id="bustRight" cx="75" cy="40" r="10" fill="#ff6ec7" opacity="0.85" />
+              <!-- Etiquetas técnicas -->
+              <text id="svgLabel1" x="112" y="38" fill="#fdf8ff" font-family="Quicksand, sans-serif" font-size="10" font-weight="700">✔ Centro de gravedad estable</text>
+              <text id="svgLabel2" x="112" y="58" fill="#00f5d4" font-family="Quicksand, sans-serif" font-size="10" font-weight="700">✔ Cintura soporta órganos</text>
+              <text id="svgLabel3" x="112" y="78" fill="#d2c4e8" font-family="Quicksand, sans-serif" font-size="10">✔ Carga dorsal tolerable</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: PSIQUE FEMENINA PARTE 1 ==================== -->
+    <section class="slide" data-slide="4">
+      <div class="kawaii-tag"><i class="fa-solid fa-brain"></i> 03 // IMPACTO COGNITIVO (PARTE 1)</div>
+      <h2 class="slide-title">Dismorfia y <span class="pink">Auto-Objetificación</span></h2>
+
+      <div class="bento-equal">
+        <div class="cyber-card">
+          <h3 class="card-heading pink-head"><i class="fa-solid fa-eye"></i> Teoría de la Objetificación (Fredrickson &amp; Roberts)</h3>
+          <p class="card-text">
+            Cuando las mujeres están expuestas de forma constante a representaciones hipersexualizadas en medios y videojuegos, tienden a internalizar la perspectiva del observador externo:
+          </p>
+          <ul class="cyber-list">
+            <li><i class="fa-solid fa-heart-crack"></i><span><strong>Auto-vigilancia crónica:</strong> Verse a una misma en tercera persona como un objeto que debe ser evaluado estéticamente.</span></li>
+            <li><i class="fa-solid fa-bolt"></i><span><strong>Ansiedad corporal:</strong> Interrupción del bienestar mental al priorizar cómo luce el cuerpo sobre cómo se siente o funciona.</span></li>
+          </ul>
+        </div>
+
+        <div class="cyber-card cyan">
+          <h3 class="card-heading"><i class="fa-solid fa-ban"></i> Estándares Biológicamente Imposibles</h3>
+          <p class="card-text">
+            A diferencia de los ideales tradicionales de revistas, los avatares digitales <strong>no están limitados por la carne ni los huesos</strong>:
+          </p>
+          <ul class="cyber-list">
+            <li><i class="fa-solid fa-triangle-exclamation"></i><span><strong>Ni siquiera la cirugía estética</strong> logra esa relación cintura-busto extrema sin amputación costal o daños graves de columna.</span></li>
+            <li><i class="fa-solid fa-chart-line"></i><span><strong>Comparación ascendente fallida:</strong> El cerebro compara un cuerpo humano vivo con un modelo 3D/Live2D sin poros, flacidez ni gravedad.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: PSIQUE FEMENINA PARTE 2 ==================== -->
+    <section class="slide" data-slide="5">
+      <div class="kawaii-tag"><i class="fa-solid fa-users"></i> 04 // COMUNIDAD Y CULTURA (PARTE 2)</div>
+      <h2 class="slide-title">Autoestima, <span class="cyan">Cosplay</span> y Espacios Gaming</h2>
+
+      <div class="bento-3col">
+        <div class="cyber-card">
+          <h3 class="card-heading pink-head"><i class="fa-solid fa-camera-retro"></i> Presión en el Cosplay</h3>
+          <p class="card-text">
+            En comunidades geek, interpretar personajes de <em>Nikke</em> suele venir acompañado de la sensación de que el cuerpo real <strong>"no da el ancho"</strong>, fomentando el uso extremo de fajas, prótesis, edición digital y frustración frente al espejo.
+          </p>
+        </div>
+
+        <div class="cyber-card cyan">
+          <h3 class="card-heading"><i class="fa-solid fa-gamepad"></i> Síndrome del Impostor</h3>
+          <p class="card-text">
+            Cuando la interfaz, la cámara y el marketing comunican que el público objetivo es exclusivamente masculino, muchas jugadoras experimentan <strong>alienación simbólica</strong>: sentirse invitadas de segunda clase o reducidas a mero adorno visual.
+          </p>
+        </div>
+
+        <div class="cyber-card yellow">
+          <h3 class="card-heading yellow-head"><i class="fa-solid fa-wave-square"></i> Desensibilización Cultural</h3>
+          <p class="card-text">
+            La exposición repetida desplaza la "ventana de normalidad" (<em>Overton estético</em>): cuerpos femeninos con proporciones naturales empiezan a percibirse inconscientemente como "planos" o "insuficientes".
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: TERMÓMETRO INTERACTIVO ==================== -->
+    <section class="slide" data-slide="6">
+      <div class="kawaii-tag"><i class="fa-solid fa-sliders"></i> 05 // LABORATORIO INTERACTIVO</div>
+      <h2 class="slide-title">Termómetro: <span class="pink">Realismo</span> vs. <span class="cyan">Fantasía Gacha</span></h2>
+
+      <div class="thermometer-panel">
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="real">
+            <i class="fa-solid fa-person-dress" style="color: var(--neon-cyan); font-size: 1.3rem;"></i>
+            <span>ANATOMÍA HUMANA REAL</span>
+          </button>
+          <button class="mode-btn" data-mode="anime">
+            <i class="fa-solid fa-star" style="color: var(--neon-yellow); font-size: 1.3rem;"></i>
+            <span>ANIME CLÁSICO</span>
+          </button>
+          <button class="mode-btn" data-mode="nikke">
+            <i class="fa-solid fa-fire-flame-curved" style="color: var(--neon-pink); font-size: 1.3rem;"></i>
+            <span>MODO NIKKE (OVERDRIVE)</span>
+          </button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <div class="metric-header">
+              <span>🌍 Gravedad Aplicada</span>
+              <span id="valGravity" style="color: var(--neon-cyan);">100% (Física Newtoniana)</span>
+            </div>
+            <div class="metric-bar-bg">
+              <div class="metric-bar-fill" id="barGravity" style="width: 100%; background: var(--neon-cyan);"></div>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-header">
+              <span>🦴 Dolor de Espalda Estimado</span>
+              <span id="valBack" style="color: var(--neon-cyan);">15% (Postura saludable)</span>
+            </div>
+            <div class="metric-bar-bg">
+              <div class="metric-bar-fill" id="barBack" style="width: 15%; background: var(--neon-cyan);"></div>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-header">
+              <span>🛡️ Lógica de Armadura Táctica</span>
+              <span id="valArmor" style="color: var(--neon-cyan);">95% (Protección real)</span>
+            </div>
+            <div class="metric-bar-bg">
+              <div class="metric-bar-fill" id="barArmor" style="width: 95%; background: var(--neon-cyan);"></div>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-header">
+              <span>💸 Monetización Gacha ($60 Skin)</span>
+              <span id="valGacha" style="color: var(--neon-cyan);">5% (Cero FOMO)</span>
+            </div>
+            <div class="metric-bar-bg">
+              <div class="metric-bar-fill" id="barGacha" style="width: 5%; background: var(--neon-cyan);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="verdict-banner" id="modeVerdict">
+          <i class="fa-solid fa-circle-check" style="font-size: 1.3rem;"></i>
+          <span>Diagnóstico: Un cuerpo humano funcional con órganos vitales en su sitio y cero microtransacciones.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: CONCLUSIÓN ==================== -->
+    <section class="slide" data-slide="7">
+      <div class="kawaii-tag"><i class="fa-solid fa-heart"></i> 06 // CIERRE CRÍTICO</div>
+      <h2 class="slide-title">Disfrutar con <span class="pink">Ojo Crítico</span> y Salud Mental</h2>
+
+      <div class="bento-2col">
+        <div class="cyber-card">
+          <h3 class="card-heading pink-head"><i class="fa-solid fa-scale-balanced"></i> Ni Censura ni Ingenuidad</h3>
+          <p class="card-text">
+            Analizar el diseño de <em>Nikke</em> no significa demonizar a quienes disfrutan el juego, su banda sonora, su historia o el arte del cosplay. El entretenimiento adulto y la fantasía estilizada tienen su espacio legítimo.
+          </p>
+          <p class="card-text" style="margin-top: 12px;">
+            El verdadero riesgo ocurre cuando olvidamos que estamos frente a un <strong class="pink">producto comercial optimizado para vender deseo</strong>, no un retrato de cómo debe lucir una mujer.
+          </p>
+        </div>
+
+        <div class="cyber-card cyan" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 class="card-heading"><i class="fa-solid fa-shield-heart"></i> 3 Reglas de Higiene Visual</h3>
+            <ul class="cyber-list">
+              <li><i class="fa-solid fa-check"></i><span><strong>Separar pixel de biología:</strong> La gravedad, los poros y las proporciones reales no son defectos.</span></li>
+              <li><i class="fa-solid fa-check"></i><span><strong>Reconocer el modelo de negocio:</strong> La exageración busca tu cartera, no definir tu valor.</span></li>
+              <li><i class="fa-solid fa-check"></i><span><strong>Diversificar referentes:</strong> Consumir medios con cuerpos variados protege la autoestima.</span></li>
+            </ul>
+          </div>
+
+          <button class="btn-cyber" id="restartBtn" style="margin-top: 18px; justify-content: center;">
+            <i class="fa-solid fa-rotate-left"></i> VOLVER AL INICIO
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA INFERIOR DE NAVEGACIÓN -->
+  <footer class="bottom-nav">
+    <button class="btn-cyber secondary" id="prevBtn">
+      <i class="fa-solid fa-arrow-left"></i> ANTERIOR
+    </button>
+
+    <div class="nav-dots" id="navDots"></div>
+
+    <div class="key-hint">
+      Usa <span class="kbd">←</span> <span class="kbd">→</span> para navegar
+    </div>
+
+    <button class="btn-cyber secondary" id="nextBtn">
+      SIGUIENTE <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </footer>
+
+  <!-- LÓGICA INTERACTIVA -->
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const progressBar = document.getElementById('progressBar');
+      const slideCounter = document.getElementById('slideCounter');
+      const navDotsContainer = document.getElementById('navDots');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const startBtn = document.getElementById('startBtn');
+      const restartBtn = document.getElementById('restartBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+      // Crear puntos indicadores dinámicamente
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Ir a diapositiva ${idx + 1}`);
+        dot.addEventListener('click', () => goToSlide(idx));
+        navDotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(document.querySelectorAll('.dot'));
+
+      function updateDeckUI() {
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === currentIndex);
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === currentIndex);
+        });
+
+        const step = currentIndex + 1;
+        slideCounter.textContent = `${String(step).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+        progressBar.style.width = `${(step / totalSlides) * 100}%`;
+
+        prevBtn.style.opacity = currentIndex === 0 ? '0.45' : '1';
+        nextBtn.style.opacity = currentIndex === totalSlides - 1 ? '0.45' : '1';
+      }
+
+      function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        currentIndex = index;
+        updateDeckUI();
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+      if (startBtn) startBtn.addEventListener('click', () => goToSlide(1));
+      if (restartBtn) restartBtn.addEventListener('click', () => goToSlide(0));
+
+      // Navegación por teclado (Flechas Izquierda / Derecha)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          // Evitar salto si el foco está en un botón interactivo distinto
+          if (document.activeElement.tagName !== 'BUTTON') {
+            e.preventDefault();
+            goToSlide(currentIndex + 1);
+          }
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        }
+      });
+
+      // Modo Pantalla Completa
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+          fullscreenBtn.innerHTML = '<i class="fa-solid fa-compress"></i>';
+        } else {
+          document.exitFullscreen().catch(() => {});
+          fullscreenBtn.innerHTML = '<i class="fa-solid fa-expand"></i>';
+        }
+      });
+
+      // Slide 2: Simulador de Jiggle Physics
+      const toggleJiggleBtn = document.getElementById('toggleJiggleBtn');
+      const jiggleStage = document.getElementById('jiggleStage');
+      const jiggleStatus = document.getElementById('jiggleStatus');
+      let jiggleOn = false;
+
+      if (toggleJiggleBtn) {
+        toggleJiggleBtn.addEventListener('click', () => {
+          jiggleOn = !jiggleOn;
+          jiggleStage.classList.toggle('jiggle-active', jiggleOn);
+          if (jiggleOn) {
+            jiggleStatus.textContent = 'ESTADO: REBOTE EXAGERADO (GRAVEDAD OFF)';
+            jiggleStatus.style.color = '#ff6ec7';
+            toggleJiggleBtn.innerHTML = '<i class="fa-solid fa-stop"></i> DETENER DISPARO';
+          } else {
+            jiggleStatus.textContent = 'ESTADO: REPOSO ESTÁTICO';
+            jiggleStatus.style.color = '#fee440';
+            toggleJiggleBtn.innerHTML = '<i class="fa-solid fa-crosshairs"></i> ACTIVAR MODO DISPARO';
+          }
+        });
+      }
+
+      // Slide 3: Comparador SVG Biología Real vs Nikke
+      const togglePills = document.querySelectorAll('.toggle-pill');
+      const torsoShape = document.getElementById('torsoShape');
+      const bustLeft = document.getElementById('bustLeft');
+      const bustRight = document.getElementById('bustRight');
+      const svgLabel1 = document.getElementById('svgLabel1');
+      const svgLabel2 = document.getElementById('svgLabel2');
+      const svgLabel3 = document.getElementById('svgLabel3');
+
+      togglePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          togglePills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+
+          const mode = pill.dataset.anatomy;
+          if (mode === 'real') {
+            torsoShape.setAttribute('d', 'M45,20 Q65,18 85,20 L80,55 Q65,58 50,55 L42,95 L88,95 L80,55');
+            torsoShape.setAttribute('stroke', '#00f5d4');
+            torsoShape.setAttribute('fill', 'rgba(0, 245, 212, 0.22)');
+            bustLeft.setAttribute('r', '10');
+            bustRight.setAttribute('r', '10');
+            svgLabel1.textContent = '✔ Centro de gravedad estable';
+            svgLabel2.textContent = '✔ Cintura soporta órganos';
+            svgLabel2.setAttribute('fill', '#00f5d4');
+            svgLabel3.textContent = '✔ Carga dorsal tolerable';
+          } else {
+            torsoShape.setAttribute('d', 'M42,18 Q65,16 88,18 L71,56 Q65,58 59,56 L30,98 L100,98 L71,56');
+            torsoShape.setAttribute('stroke', '#ff6ec7');
+            torsoShape.setAttribute('fill', 'rgba(255, 110, 199, 0.24)');
+            bustLeft.setAttribute('r', '18');
+            bustRight.setAttribute('r', '18');
+            svgLabel1.textContent = '✖ Centro de gravedad frontal';
+            svgLabel2.textContent = '✖ Cintura microscópica (12px)';
+            svgLabel2.setAttribute('fill', '#ff6ec7');
+            svgLabel3.textContent = '✖ Colapso lumbar garantizado';
+          }
+        });
+      });
+
+      // Slide 6: Termómetro Interactivo de Realismo vs Fantasía
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const thermometerData = {
+        real: {
+          gravity: { pct: '100%', label: '100% (Física Newtoniana)', color: '#00f5d4' },
+          back: { pct: '15%', label: '15% (Postura saludable)', color: '#00f5d4' },
+          armor: { pct: '95%', label: '95% (Protección real)', color: '#00f5d4' },
+          gacha: { pct: '5%', label: '5% (Cero FOMO)', color: '#00f5d4' },
+          verdict: 'Diagnóstico: Un cuerpo humano funcional con órganos vitales en su sitio y cero microtransacciones.'
+        },
+        anime: {
+          gravity: { pct: '55%', label: '55% (Flotación dramática)', color: '#fee440' },
+          back: { pct: '48%', label: '48% (Tensión moderada)', color: '#fee440' },
+          armor: { pct: '40%', label: '40% (Armadura estética)', color: '#fee440' },
+          gacha: { pct: '50%', label: '50% (Merchandising estándar)', color: '#fee440' },
+          verdict: 'Diagnóstico: Estilización artística reconocible; exagera rasgos expresivos pero mantiene cierta coherencia.'
+        },
+        nikke: {
+          gravity: { pct: '8%', label: '8% (Gelatina antigravedad)', color: '#ff6ec7' },
+          back: { pct: '100%', label: '999% (Escoliosis crítica)', color: '#ff6ec7' },
+          armor: { pct: '4%', label: '4% (Tela simbólica)', color: '#ff6ec7' },
+          gacha: { pct: '100%', label: '100% (Skin de $60 USD)', color: '#ff6ec7' },
+          verdict: 'Diagnóstico: Fantasía hiperbólica pura. Cero realismo biológico; 100% optimizado para retención visual y ventas.'
+        }
+      };
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          modeBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const data = thermometerData[btn.dataset.mode];
+          updateMetric('Gravity', data.gravity);
+          updateMetric('Back', data.back);
+          updateMetric('Armor', data.armor);
+          updateMetric('Gacha', data.gacha);
+
+          document.getElementById('modeVerdict').innerHTML = `
+            <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 1.3rem;"></i>
+            <span>${data.verdict}</span>
+          `;
+        });
+      });
+
+      function updateMetric(key, info) {
+        const valEl = document.getElementById(`val${key}`);
+        const barEl = document.getElementById(`bar${key}`);
+        valEl.textContent = info.label;
+        valEl.style.color = info.color;
+        barEl.style.width = info.pct;
+        barEl.style.background = info.color;
+      }
+
+      updateDeckUI();
+    })();
+  </script>
+</body>
+</html>
