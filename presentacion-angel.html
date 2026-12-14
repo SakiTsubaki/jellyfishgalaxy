@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Cuál es el mejor hentai de toda la historia? — Mid Night Club Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Sans+JP:wght@700;900&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --asphalt: #05060a;
+      --asphalt-panel: #0a0c12;
+      --sodium-amber: #ffb703;
+      --sodium-orange: #ff7b00;
+      --shuto-green: #006b3f;
+      --tail-red: #ff1e42;
+      --bayside-blue: #0066ff;
+      --chrome-silver: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--asphalt);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Tipografías temáticas 90s Tokio & Kawaii */
+    .font-kawaii { font-family: 'Fredoka', sans-serif; }
+    .font-racing { font-family: 'Orbitron', sans-serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    .font-jp { font-family: 'Noto Sans JP', sans-serif; }
+    .font-midnight-banner { font-family: 'Cinzel', Georgia, serif; }
+
+    /* Animación flotante Slide 1 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-18px) rotate(12deg) scale(1.08); }
+    }
+    .sparkle-float { animation: floatSlow 4.5s ease-in-out infinite; }
+    .sparkle-float-delayed { animation: floatSlow 5.5s ease-in-out 1.5s infinite; }
+
+    /* Efecto Glitch VHS / Cambio de cinta */
+    @keyframes glitchShake {
+      0% { transform: translate(0, 0) skewX(0deg); filter: hue-rotate(0deg); }
+      15% { transform: translate(-14px, 6px) skewX(-14deg); filter: hue-rotate(90deg) contrast(220%); }
+      30% { transform: translate(16px, -8px) skewX(16deg); filter: invert(1); }
+      45% { transform: translate(-10px, -4px) skewX(-8deg); filter: sepia(1) hue-rotate(-30deg) saturate(400%); }
+      60% { transform: translate(12px, 8px) skewX(10deg); filter: brightness(2.5); }
+      75% { transform: translate(-6px, 2px) skewX(-4deg); filter: contrast(180%); }
+      100% { transform: translate(0, 0) skewX(0deg); filter: none; }
+    }
+    .glitch-active {
+      animation: glitchShake 0.58s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    /* Vibración del motor */
+    @keyframes engineRevShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-3px, 2px); }
+      40% { transform: translate(3px, -2px); }
+      60% { transform: translate(-2px, -3px); }
+      80% { transform: translate(3px, 2px); }
+    }
+    .rev-shake { animation: engineRevShake 0.08s infinite; }
+
+    /* Destello de escape */
+    @keyframes backfireFlash {
+      0% { opacity: 0; transform: scale(0.85); }
+      25% { opacity: 1; transform: scale(1.1); }
+      100% { opacity: 0; transform: scale(1.35); }
+    }
+    .backfire-burst { animation: backfireFlash 0.24s ease-out forwards; }
+
+    /* Estelas de luces de sodio en la autopista Bayshore (Wangan) */
+    @keyframes highwayStreak {
+      0% { transform: translateX(-120%) skewX(-35deg); opacity: 0; }
+      20% { opacity: 0.55; }
+      80% { opacity: 0.55; }
+      100% { transform: translateX(220%) skewX(-35deg); opacity: 0; }
+    }
+    .sodium-streak {
+      animation: highwayStreak 4.8s linear infinite;
+    }
+    .sodium-streak-fast {
+      animation: highwayStreak 2.9s linear 1.2s infinite;
+    }
+
+    /* Fondo asfalto nocturno con perspectiva de autopista Shuto */
+    .wangan-asphalt {
+      background-color: #05060a;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 183, 3, 0.13) 0%, rgba(255, 123, 0, 0.04) 42%, transparent 72%),
+        linear-gradient(to right, rgba(255, 183, 3, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 183, 3, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    /* Superposición VHS / CRT Scanlines años 90 (Best Motoring / Video Option) */
+    .crt-overlay {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.34) 50%
+      ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.03),
+        rgba(0, 255, 0, 0.01),
+        rgba(0, 0, 255, 0.03)
+      );
+      background-size: 100% 3px, 6px 100%;
+    }
+
+    /* Transiciones de diapositivas */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.99);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3.5rem 4.25rem 5.25rem 4.25rem;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 768px) {
+      .slide {
+        padding: 3.25rem 1.25rem 5.25rem 1.25rem;
+        justify-content: flex-start;
+      }
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* Tarjetas estilo revista OPTION / CARBOY 1995 & Telemetría Nocturna */
+    .midnight-card {
+      background: linear-gradient(160deg, rgba(14, 16, 24, 0.94), rgba(6, 7, 11, 0.98));
+      border: 1px solid rgba(203, 213, 225, 0.22);
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+    .midnight-card:hover {
+      border-color: rgba(255, 183, 3, 0.65);
+      box-shadow: 0 0 26px rgba(255, 183, 3, 0.16), inset 0 1px 0 rgba(255, 183, 3, 0.25);
+    }
+
+    /* Señalética oficial autopista metropolitana Shuto (Verde Japón) */
+    .shuto-sign {
+      background: linear-gradient(180deg, #007a47 0%, #005933 100%);
+      border: 2px solid #f8fafc;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+    }
+
+    /* Recreación exacta de la calcomanía oficial MID NIGHT de parabrisas/parachoques */
+    .midnight-sticker {
+      background: #040406;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 0 0 2px #040406, 0 8px 24px rgba(0, 0, 0, 0.85);
+      letter-spacing: 0.24em;
+    }
+
+    /* Relojes analógicos estilo Defi / HKS 1990s */
+    .defi-bezel {
+      background: radial-gradient(circle at 30% 30%, #1e2433, #07090e 75%);
+      border: 3px solid #94a3b8;
+      box-shadow: 0 0 0 2px #0f172a, inset 0 0 18px rgba(0, 0, 0, 0.95), 0 10px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Luces traseras icónicas R34 / R32 Skyline */
+    .r34-taillight-outer {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 8px solid #ff1e42;
+      box-shadow: 0 0 28px #ff1e42, inset 0 0 18px #ff1e42;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255, 30, 66, 0.28) 0%, rgba(18, 0, 6, 0.95) 75%);
+    }
+    .r34-taillight-inner {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 7px solid #ff1e42;
+      box-shadow: 0 0 22px #ff1e42, inset 0 0 14px #ff1e42;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255, 183, 3, 0.28) 0%, rgba(18, 0, 6, 0.95) 75%);
+    }
+    .r34-taillight-core {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffb703;
+      box-shadow: 0 0 16px #ffb703;
+    }
+
+    @media (max-width: 640px) {
+      .r34-taillight-outer { width: 60px; height: 60px; border-width: 6px; }
+      .r34-taillight-inner { width: 44px; height: 44px; border-width: 5px; }
+      .r34-taillight-core { width: 14px; height: 14px; }
+    }
+  </style>
+</head>
+<body class="text-slate-100">
+
+  <!-- Barra de progreso superior -->
+  <div class="fixed top-0 left-0 right-0 h-1.5 z-50 bg-black/40">
+    <div id="progressBar" class="h-full transition-all duration-500 ease-out bg-pink-500" style="width: 14.28%;"></div>
+  </div>
+
+  <!-- Superposición VHS / CRT Scanlines (visible en Slides 2 a 7) -->
+  <div id="crtLayer" class="crt-overlay fixed inset-0 pointer-events-none z-40 opacity-0 transition-opacity duration-500"></div>
+
+  <!-- HUD superior estilo Video Option / Best Motoring VHS 1995 (visible en Slides 2 a 7) -->
+  <header id="vhsHud" class="fixed top-4 left-5 right-5 z-40 flex items-center justify-between pointer-events-none opacity-0 transition-opacity duration-500">
+    <div class="flex items-center gap-3">
+      <div class="px-2.5 py-1 bg-black/80 border border-slate-600/70 rounded font-mono-tech text-[11px] sm:text-xs text-amber-400 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#ff1e42] animate-ping"></span>
+        <span>REC // SHUTO EXPRESSWAY WANGAN-SEN</span>
+      </div>
+      <div class="hidden md:flex shuto-sign px-2.5 py-0.5 rounded text-xs font-bold tracking-wide items-center gap-1.5">
+        <span class="font-jp">湾岸線</span>
+        <span class="font-mono-tech text-[11px] bg-white text-[#005933] px-1 rounded font-extrabold">B</span>
+        <span>TOKYO BAYSHORE</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <button id="crtToggleBtn" class="px-2.5 py-1 bg-black/80 hover:bg-slate-900 border border-slate-600/80 rounded font-mono-tech text-[11px] text-slate-300 hover:text-amber-400 cursor-pointer transition">
+        VHS CRT: ON
+      </button>
+      <div class="hidden sm:block px-2.5 py-1 bg-black/80 border border-slate-600/70 rounded font-mono-tech text-xs text-slate-300">
+        AM 03:14 &bull; 1995
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor principal de diapositivas -->
+  <main id="deckContainer" class="relative w-full h-full overflow-hidden">
+
+    <!-- =========================================================
+         DIAPOSITIVA 1: LA PORTADA TRAMPA (ESTÉTICA ANIME PASTEL)
+         ========================================================= -->
+    <section id="slide-0" class="slide active" style="background: linear-gradient(135deg, #ffd6e7 0%, #f3d1ff 48%, #d8e8ff 100%);">
+      <!-- Decoraciones SVG Kawaii flotantes -->
+      <svg class="sparkle-float absolute top-14 left-12 w-16 h-16 text-pink-400/70 pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 2 L38 24 L60 32 L38 40 L32 62 L26 40 L4 32 L26 24 Z"/>
+      </svg>
+      <svg class="sparkle-float-delayed absolute bottom-24 right-16 w-20 h-20 text-purple-400/70 pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 4 L37 25 L58 32 L37 39 L32 60 L27 39 L6 32 L27 25 Z"/>
+      </svg>
+      <svg class="sparkle-float absolute top-24 right-28 w-10 h-10 text-rose-400/80 pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 8 C24 -2, 6 4, 6 20 C6 36, 32 54, 32 54 C32 54, 58 36, 58 20 C58 4, 40 -2, 32 8 Z"/>
+      </svg>
+      <svg class="sparkle-float-delayed absolute bottom-28 left-24 w-12 h-12 text-sky-400/75 pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+        <circle cx="32" cy="32" r="10"/>
+        <path d="M32 6 V16 M32 48 V58 M6 32 H16 M48 32 H58" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+
+
+        <h1 class="font-kawaii text-4xl sm:text-6xl md:text-7xl font-bold text-slate-900 leading-tight tracking-tight mb-6 drop-shadow-sm">
+          ¿Cuál es el mejor <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-600">hentai</span> de toda la historia?
+        </h1>
+
+        <p class="font-kawaii text-lg sm:text-2xl text-slate-700 max-w-2xl mx-auto mb-12 leading-relaxed">
+          Un análisis profundo completamente serio del séptimo arte.
+        </p>
+
+        <button id="baitRevealBtn" class="group relative inline-flex items-center gap-3 px-9 py-5 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white font-kawaii text-xl md:text-2xl font-bold shadow-xl shadow-pink-500/30 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer border-2 border-white/60">
+          <span>Descubrir la obra maestra</span>
+          <svg class="w-6 h-6 transition-transform duration-200 group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+
+    <section id="slide-1" class="slide wangan-asphalt">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="sodium-streak absolute top-24 left-0 w-96 h-1 bg-gradient-to-r from-transparent via-[#ffb703] to-transparent blur-[1px]"></div>
+        <div class="sodium-streak-fast absolute bottom-32 left-0 w-[32rem] h-1.5 bg-gradient-to-r from-transparent via-[#ff1e42] to-transparent blur-[2px]"></div>
+      </div>
+
+      <!-- Resplandores cálidos ámbar y rojo calavera -->
+      <div class="absolute -top-28 left-1/4 w-96 h-96 rounded-full bg-[#ffb703]/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-28 right-10 w-96 h-96 rounded-full bg-[#ff1e42]/15 blur-3xl pointer-events-none"></div>
+
+      <!-- Destello de escape al activar Rev Limiter -->
+      <div id="exhaustFlash" class="pointer-events-none fixed inset-0 bg-gradient-to-t from-[#ff7b00]/40 via-[#ff1e42]/20 to-transparent opacity-0 z-30"></div>
+
+      <div id="slide1Content" class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 pt-4">
+        <!-- Columna izquierda: Título y Banner Oficial Mid Night -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Calcomanía Oficial Mid Night Club -->
+          <div class="inline-flex items-center gap-3">
+            <div class="midnight-sticker px-4 py-1.5 rounded-sm">
+              <span class="font-midnight-banner text-base sm:text-lg font-black text-white uppercase">MID NIGHT</span>
+            </div>
+            <span class="font-jp text-sm sm:text-base font-black text-amber-400 tracking-widest">
+              湾岸ミッドナイト // 最高速
+            </span>
+          </div>
+
+          <h2 class="font-racing text-2xl sm:text-4xl md:text-5xl font-black text-white leading-tight tracking-tight">
+            <span class="text-[#ff1e42]">EL VERDADERO PLACER CULPOSO:</span>
+            <span class="block mt-1.5 text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500">
+              MID NIGHT CLUB &amp; NISSAN GT-R
+            </span>
+          </h2>
+
+          <p class="text-slate-300 text-base md:text-lg max-w-2xl leading-relaxed border-l-4 border-amber-400 pl-4 bg-black/40 py-2 pr-3 rounded-r">
+            Tokio, madrugada de <strong class="text-amber-300">1995</strong>. Bajo las luces de sodio de la ruta <strong class="text-white">Bayshore (Wangan)</strong>, la sociedad secreta más rápida del planeta desafía la física a más de <strong class="text-[#ff1e42]">300 km/h</strong>.
+          </p>
+
+          <!-- Botón interactivo Rev Limiter + Turbo Flutter -->
+          <div class="pt-1 flex flex-wrap items-center gap-4">
+            <button id="revLimiterBtn" class="group relative inline-flex items-center gap-3 px-6 py-3.5 rounded bg-gradient-to-r from-amber-500 via-orange-600 to-[#ff1e42] text-black font-racing text-xs sm:text-sm font-black tracking-wider uppercase shadow-lg shadow-amber-500/25 hover:brightness-110 active:scale-95 transition-all cursor-pointer border border-amber-200">
+              <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/>
+              </svg>
+              <span>Pisar a Fondo // RB26 Boost</span>
+            </button>
+            <span id="revStatusText" class="font-mono-tech text-xs text-amber-300/90 uppercase tracking-wider">
+              [Presiona para corte a 9,000 RPM + Turbo Flutter]
+            </span>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Clúster de Relojes Analógicos estilo Defi / HKS 1990s -->
+        <div class="lg:col-span-5 flex flex-col items-center gap-4">
+          <div class="midnight-card rounded-xl p-5 w-full max-w-md border-amber-400/40">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-2.5 mb-4">
+              <span class="font-mono-tech text-xs text-amber-400 font-bold tracking-wider">OPTION TUNING TELEMETRY // 1995</span>
+              <span class="font-jp text-xs text-slate-400">日産 RB26DETT</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center">
+              <!-- Tacómetro Principal (7 cols) -->
+              <div class="col-span-7 flex flex-col items-center">
+                <div class="defi-bezel rounded-full p-2.5 w-44 h-44 flex flex-col items-center justify-center relative">
+                  <svg class="w-full h-full" viewBox="0 0 200 200">
+                    <!-- Marcas de escala -->
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="#1e293b" stroke-width="10" stroke-dasharray="385 520" transform="rotate(135 100 100)"/>
+                    <!-- Redline 8k - 10k -->
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="#ff1e42" stroke-width="10" stroke-dasharray="85 520" transform="rotate(355 100 100)"/>
+                    <!-- Arco activo -->
+                    <circle id="rpmArc" cx="100" cy="100" r="82" fill="none" stroke="#ffb703" stroke-width="10" stroke-dasharray="385 520" stroke-dashoffset="335" transform="rotate(135 100 100)" style="transition: stroke-dashoffset 0.12s ease-out, stroke 0.15s ease;"/>
+                    <!-- Aguja -->
+                    <g id="rpmNeedle" style="transform-origin: 100px 100px; transform: rotate(-115deg); transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);">
+                      <polygon points="97,104 103,104 100,24" fill="#ff1e42"/>
+                      <circle cx="100" cy="100" r="11" fill="#090b10" stroke="#cbd5e1" stroke-width="2.5"/>
+                    </g>
+                    <text x="46" y="156" fill="#94a3b8" font-family="JetBrains Mono" font-size="11">0</text>
+                    <text x="93" y="34" fill="#ffb703" font-family="JetBrains Mono" font-size="11" font-weight="bold">5</text>
+                    <text x="148" y="156" fill="#ff1e42" font-family="JetBrains Mono" font-size="11" font-weight="bold">10</text>
+                    <text x="72" y="132" fill="#64748b" font-family="JetBrains Mono" font-size="9">x1000 RPM</text>
+                  </svg>
+                </div>
+                <div id="rpmNumeric" class="font-racing text-lg font-black text-amber-400 mt-2 tracking-wider">1,100 RPM</div>
+              </div>
+
+              <!-- Relojes Auxiliares Defi: Boost kg/cm² + Temp Aceite/Agua (5 cols) -->
+              <div class="col-span-5 flex flex-col gap-3">
+                <!-- Manómetro Boost kg/cm² -->
+                <div class="defi-bezel rounded-xl p-2.5 text-center">
+                  <div class="font-mono-tech text-[10px] text-slate-400 uppercase">TURBO BOOST</div>
+                  <div id="boostValue" class="font-racing text-xl font-black text-amber-400 my-0.5">0.00</div>
+                  <div class="font-mono-tech text-[10px] text-slate-400">kg/cm² (HKS)</div>
+                </div>
+
+                <!-- Temperaturas Aceite y Agua -->
+                <div class="bg-black/80 border border-slate-700/80 rounded-xl p-2.5 space-y-1.5 font-mono-tech text-xs">
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">OIL TEMP</span>
+                    <span id="oilTempVal" class="text-emerald-400 font-bold">88°C</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">WATER</span>
+                    <span id="waterTempVal" class="text-sky-400 font-bold">82°C</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">SPEED</span>
+                    <span id="speedVal" class="text-amber-400 font-bold">0 KM/H</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DIAPOSITIVA 3: LA LEYENDA DE LA WANGAN (1987–1999)
+         ========================================================= -->
+    <section id="slide-2" class="slide wangan-asphalt">
+      <div class="max-w-6xl mx-auto w-full pt-4">
+        <!-- Encabezado con señalética Shuto Expressway -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-7 gap-4 border-b border-amber-500/25 pb-4">
+          <div>
+            <div class="flex items-center gap-2.5 mb-1">
+              <span class="font-mono-tech text-xs font-bold tracking-widest text-amber-400 uppercase">
+                ARCHIVO CONFIDENCIAL // 01
+              </span>
+              <span class="font-jp text-xs text-slate-400">首都高速湾岸線</span>
+            </div>
+            <h2 class="font-racing text-2xl sm:text-4xl md:text-5xl font-extrabold text-white">
+              La Leyenda de la <span class="text-amber-400">Wangan</span> (1987–1999)
+            </h2>
+          </div>
+
+          <!-- Cartel verde autopista Tokio -->
+          <div class="shuto-sign px-4 py-2 rounded-md flex items-center gap-3 self-start md:self-auto">
+            <div class="text-right">
+              <div class="font-jp text-sm font-black leading-none">大黒パーキングエリア</div>
+              <div class="font-mono-tech text-[11px] tracking-wider opacity-90">DAIKOKU PA &bull; 02:00 AM</div>
+            </div>
+            <div class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center font-racing text-xs font-black">
+              C1
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Grid 3 columnas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Tarjeta 1: El filtro de los 250-300+ km/h -->
+          <div class="midnight-card rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono-tech text-xs px-2.5 py-1 bg-amber-500/15 border border-amber-400/40 text-amber-300 rounded font-bold">
+                  01 // ELITE SOCIETY
+                </span>
+                <span class="font-jp text-sm font-bold text-slate-500">最高速</span>
+              </div>
+              <h3 class="font-racing text-xl font-bold text-white mb-3">La Prueba del Año y los +250 km/h</h3>
+              <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                Fundado a finales de los 80 en Tokio. Para entrar al <strong class="text-white">Mid Night Club</strong>, el aspirante debía asistir a reuniones durante <strong class="text-amber-300">1 año completo</strong> y poseer una máquina capaz de sostener <strong class="text-amber-400">250–300+ km/h</strong> en las rectas de la bahía.
+              </p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-slate-800 flex items-center justify-between font-mono-tech text-xs">
+              <span class="text-slate-400">ASPIRANTES ACEPTADOS</span>
+              <span class="text-amber-400 font-bold">&lt; 10% (SOLO ÉLITE)</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: Código de honor y disolución en 1999 -->
+          <div class="midnight-card rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono-tech text-xs px-2.5 py-1 bg-[#ff1e42]/15 border border-[#ff1e42]/40 text-[#ff1e42] rounded font-bold">
+                  02 // CÓDIGO ESTRICTO
+                </span>
+                <span class="font-jp text-sm font-bold text-slate-500">掟</span>
+              </div>
+              <h3 class="font-racing text-xl font-bold text-white mb-3">Cero Riesgo a Civiles y Fin en 1999</h3>
+              <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                Prohibido poner en peligro a automovilistas inocentes u otros miembros. En <strong class="text-white">1999</strong>, tras una emboscada de pandillas <em>Bōsōzoku</em> en la Bayshore que dejó heridos, el club honró su regla máxima y <strong class="text-[#ff1e42]">se disolvió para siempre</strong>.
+              </p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-slate-800 flex items-center justify-between font-mono-tech text-xs">
+              <span class="text-slate-400">ESTADO OFICIAL</span>
+              <span class="text-[#ff1e42] font-bold">DISUELTO EN 1999</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Por qué la policía no podía alcanzarlos -->
+          <div class="midnight-card rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono-tech text-xs px-2.5 py-1 bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 rounded font-bold">
+                  03 // INTOCABLES
+                </span>
+                <span class="font-jp text-sm font-bold text-slate-500">警視庁</span>
+              </div>
+              <h3 class="font-racing text-xl font-bold text-white mb-3">180 km/h vs 320 km/h en la Bahía</h3>
+              <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                Las patrullas japonesas estaban limitadas electrónicamente a <strong class="text-white">180 km/h</strong>. Además, los miembros mantenían anonimato total (solo nombres de pila, sin preguntar profesiones) y comunicaban citas mediante <strong class="text-emerald-300">anuncios codificados en periódicos</strong>.
+              </p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-slate-800 flex items-center justify-between font-mono-tech text-xs">
+              <span class="text-slate-400">VENTAJA DE VELOCIDAD</span>
+              <span class="text-emerald-400 font-bold">+140 KM/H SOBRE PATRULLAS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DIAPOSITIVA 4: LA MÁQUINA — NISSAN SKYLINE GT-R & RB26DETT
+         ========================================================= -->
+    <section id="slide-3" class="slide wangan-asphalt">
+      <div class="max-w-6xl mx-auto w-full pt-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+          <div>
+            <span class="font-mono-tech text-xs font-bold tracking-widest text-amber-400 uppercase">
+              INGENIERÍA DE GUERRA // 02
+            </span>
+            <h2 class="font-racing text-2xl sm:text-4xl md:text-5xl font-extrabold text-white mt-1">
+              La Máquina: <span class="text-[#ff1e42]">Godzilla</span> &amp; el <span class="text-amber-400">RB26DETT</span>
+            </h2>
+          </div>
+          <span class="font-jp text-lg font-black text-slate-400">日産スカイラインGT-R</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Columna Izquierda: Arquitectura RB26DETT y Barras de Potencia (7 cols) -->
+          <div class="lg:col-span-7 midnight-card rounded-xl p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <div class="font-mono-tech text-[11px] text-amber-400">PLANTA MOTRIZ DE HOMOLOGACIÓN GRUPO A</div>
+                <div class="font-racing text-lg sm:text-xl font-bold text-white">2.6L (2,568 cc) 6 en Línea DOHC Twin-Turbo</div>
+              </div>
+              <span class="font-mono-tech text-xs px-2.5 py-1 bg-slate-900 border border-slate-600 rounded text-slate-200">
+                6 THROTTLE BODIES
+              </span>
+            </div>
+
+            <!-- Comparativa Pacto de Caballeros vs Wangan Builds -->
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between font-mono-tech text-xs mb-1">
+                  <span class="text-slate-300">CATÁLOGO OFICIAL ("PACTO DE CABALLEROS" 1989)</span>
+                  <span class="text-slate-200 font-bold">280 PS (276 HP)</span>
+                </div>
+                <div class="w-full h-3 bg-slate-950 rounded-sm overflow-hidden border border-slate-800">
+                  <div class="h-full bg-slate-400" style="width: 28%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-mono-tech text-xs mb-1">
+                  <span class="text-amber-300">POTENCIA REAL DE FÁBRICA SIN RESTRICCIONES</span>
+                  <span class="text-amber-400 font-bold">~320–330 HP</span>
+                </div>
+                <div class="w-full h-3 bg-slate-950 rounded-sm overflow-hidden border border-slate-800">
+                  <div class="h-full bg-amber-400" style="width: 35%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-mono-tech text-xs mb-1">
+                  <span class="text-white font-bold">PREPARACIONES WANGAN (TWIN T88 / HKS / MINE'S)</span>
+                  <span class="text-[#ff1e42] font-bold">600 – 1,000+ HP</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-950 rounded-sm overflow-hidden border border-slate-800">
+                  <div class="h-full bg-gradient-to-r from-amber-500 via-orange-600 to-[#ff1e42]" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-slate-300 text-sm leading-relaxed pt-1">
+              Su bloque de hierro fundido sobredimensionado fue diseñado para resistir carreras de resistencia de 24 horas, permitiendo a los talleres de Tokio duplicar o triplicar la presión de soplado sin comprometer la integridad del motor en plena madrugada.
+            </p>
+          </div>
+
+          <!-- Columna Derecha: Sistemas Tecnológicos ATTESA E-TS & Super-HICAS (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <!-- ATTESA E-TS -->
+            <div class="midnight-card rounded-xl p-5 border-l-4 border-l-amber-400">
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="font-racing text-base sm:text-lg font-bold text-amber-400">ATTESA E-TS AWD</h3>
+                <span class="font-mono-tech text-[11px] text-slate-400">TRACCIÓN ACTIVA</span>
+              </div>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Sistema electrónico controlado por sensores de fuerza G de 16 bits. Envía hasta el <strong class="text-white">100% del par al eje trasero</strong> para agilidad pura y transfiere hasta un <strong class="text-amber-300">50% al frente</strong> al instante si detecta pérdida de tracción a 300 km/h.
+              </p>
+            </div>
+
+            <!-- Super-HICAS -->
+            <div class="midnight-card rounded-xl p-5 border-l-4 border-l-[#ff1e42]">
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="font-racing text-base sm:text-lg font-bold text-[#ff1e42]">SUPER-HICAS 4WS</h3>
+                <span class="font-mono-tech text-[11px] text-slate-400">4 RUEDAS DIRECTRICES</span>
+              </div>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Dirección trasera electro-hidráulica que gira las ruedas posteriores en fase con las delanteras en curvas rápidas de la autopista C1 y la bahía, logrando una estabilidad quirúrgica al cambiar de carril a alta velocidad.
+              </p>
+            </div>
+
+            <!-- Dato rápido Godzilla -->
+            <div class="bg-black/80 border border-slate-700 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <div class="font-mono-tech text-[11px] text-slate-400">APODO AUSTRALIANO (WHEELS 1989)</div>
+                <div class="font-racing text-base font-black text-white">"THE MONSTER FROM JAPAN: GODZILLA"</div>
+              </div>
+              <span class="font-jp text-2xl font-black text-[#ff1e42]">ゴジラ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DIAPOSITIVA 5: EVOLUCIÓN DE GENERACIONES GT-R (BEST MOTORING / GT2)
+         ========================================================= -->
+    <section id="slide-4" class="slide wangan-asphalt">
+      <div class="max-w-6xl mx-auto w-full pt-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2">
+          <div>
+            <span class="font-mono-tech text-xs font-bold tracking-widest text-amber-400 uppercase">
+              BEST MOTORING // SELECCIÓN DE CHASIS 03
+            </span>
+            <h2 class="font-racing text-2xl sm:text-4xl md:text-5xl font-extrabold text-white mt-1">
+              Evolución de las Generaciones <span class="text-amber-400">GT-R</span>
+            </h2>
+          </div>
+          <span class="font-mono-tech text-xs text-slate-400">SELECCIONA UN MODELO PARA INSPECCIONAR</span>
+        </div>
+
+        <!-- Selector estilo Gran Turismo 2 / Best Motoring -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5" id="gtrTabs">
+          <button data-gen="r32" class="gtr-tab cursor-pointer px-4 py-3 rounded-lg font-racing text-xs sm:text-sm font-black border-2 border-amber-400 bg-amber-400/20 text-amber-300 shadow-lg shadow-amber-500/10 transition-all">
+            [01] R32 (1989)
+          </button>
+          <button data-gen="r33" class="gtr-tab cursor-pointer px-4 py-3 rounded-lg font-racing text-xs sm:text-sm font-bold border border-slate-700 bg-slate-900/90 text-slate-400 hover:text-white transition-all">
+            [02] R33 (1995)
+          </button>
+          <button data-gen="r34" class="gtr-tab cursor-pointer px-4 py-3 rounded-lg font-racing text-xs sm:text-sm font-bold border border-slate-700 bg-slate-900/90 text-slate-400 hover:text-white transition-all">
+            [03] R34 (1999)
+          </button>
+          <button data-gen="r35" class="gtr-tab cursor-pointer px-4 py-3 rounded-lg font-racing text-xs sm:text-sm font-bold border border-slate-700 bg-slate-900/90 text-slate-400 hover:text-white transition-all">
+            [04] R35 (2007)
+          </button>
+        </div>
+
+        <!-- Panel dinámico de generación -->
+        <div class="midnight-card rounded-xl p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center border-amber-400/30">
+          <!-- Especificaciones y narrativa -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <span id="genBadge" class="font-mono-tech text-xs font-bold px-3 py-1 rounded bg-[#ff1e42]/20 text-[#ff1e42] border border-[#ff1e42]/50">
+                EL MONSTRUO DE GRUPO A
+              </span>
+              <span id="genYear" class="font-mono-tech text-sm text-amber-300 font-bold">1989 – 1994</span>
+            </div>
+
+            <h3 id="genTitle" class="font-racing text-2xl sm:text-3xl md:text-4xl font-black text-white">
+              Nissan Skyline GT-R (BNR32)
+            </h3>
+
+            <p id="genDesc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Nacido exclusivamente para dominar las carreras de turismos Grupo A. Invicto en las 29 carreras disputadas en Japón (1990–1993) y favorito absoluto de los primeros miembros del Mid Night Club por su ligereza y brutal potencial de modificación.
+            </p>
+
+            <div class="grid grid-cols-3 gap-3 pt-2">
+              <div class="bg-black/80 p-3 rounded-lg border border-slate-700/80">
+                <div class="font-mono-tech text-[10px] text-slate-400">MOTOR</div>
+                <div id="genEngine" class="font-mono-tech text-xs sm:text-sm font-bold text-amber-400 mt-0.5">RB26DETT L6</div>
+              </div>
+              <div class="bg-black/80 p-3 rounded-lg border border-slate-700/80">
+                <div class="font-mono-tech text-[10px] text-slate-400">PESO / TRACCIÓN</div>
+                <div id="genDrive" class="font-mono-tech text-xs sm:text-sm font-bold text-white mt-0.5">1,430 kg / AWD</div>
+              </div>
+              <div class="bg-black/80 p-3 rounded-lg border border-slate-700/80">
+                <div class="font-mono-tech text-[10px] text-slate-400">RÉCORD HISTÓRICO</div>
+                <div id="genRecord" class="font-mono-tech text-xs sm:text-sm font-bold text-[#ff1e42] mt-0.5">29 / 29 Victorias</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pantalla estilo Gran Turismo 2 Wireframe / Blueprint -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-black/85 rounded-xl p-5 border border-slate-700 relative overflow-hidden">
+            <div class="w-full flex justify-between font-mono-tech text-[10px] text-amber-400/80 mb-2">
+              <span>NISSAN MOTORSPORT</span>
+              <span id="genJpTag" class="font-jp">スカイライン GT-R</span>
+            </div>
+
+            <svg class="w-full max-w-xs h-36 text-amber-400" viewBox="0 0 360 130" fill="none">
+              <!-- Cuadrícula de piso -->
+              <line x1="10" y1="108" x2="350" y2="108" stroke="#ffb703" stroke-width="2" stroke-dasharray="8 6"/>
+              <!-- Silueta coupé -->
+              <path d="M 35 92 L 32 76 L 52 68 L 108 42 L 218 40 L 278 64 L 328 72 L 332 92 L 296 92 A 24 24 0 0 0 248 92 L 114 92 A 24 24 0 0 0 66 92 Z" stroke="currentColor" stroke-width="2.8" fill="rgba(255,183,3,0.08)"/>
+              <!-- Alerón trasero -->
+              <path d="M 34 68 L 28 50 L 54 50 L 50 68" stroke="#ff1e42" stroke-width="2.8" stroke-linejoin="round"/>
+              <!-- Cristales -->
+              <path d="M 114 46 L 212 45 L 258 64 L 104 64 Z" stroke="#94a3b8" stroke-width="1.8" fill="rgba(255,255,255,0.05)"/>
+              <!-- Ruedas -->
+              <circle cx="90" cy="92" r="20" stroke="#e2e8f0" stroke-width="2.8" fill="#05060a"/>
+              <circle cx="90" cy="92" r="9" stroke="#ffb703" stroke-width="2"/>
+              <circle cx="272" cy="92" r="20" stroke="#e2e8f0" stroke-width="2.8" fill="#05060a"/>
+              <circle cx="272" cy="92" r="9" stroke="#ffb703" stroke-width="2"/>
+              <!-- Calavera trasera roja -->
+              <circle cx="37" cy="74" r="4.5" fill="#ff1e42"/>
+            </svg>
+
+            <span id="genCodeTag" class="font-mono-tech text-[11px] text-slate-300 tracking-widest mt-2 uppercase">
+              CHASIS: BNR32 // HOMOLOGACIÓN GRUPO A
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DIAPOSITIVA 6: DUELOS LEGENDARIOS DE LA WANGAN
+         ========================================================= -->
+    <section id="slide-5" class="slide wangan-asphalt">
+      <div class="max-w-6xl mx-auto w-full pt-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
+          <div>
+            <span class="font-mono-tech text-xs font-bold tracking-widest text-amber-400 uppercase">
+              TITANES DE LA AUTOPISTA BAYSHORE // 04
+            </span>
+            <h2 class="font-racing text-2xl sm:text-4xl md:text-5xl font-extrabold text-white mt-1">
+              Duelos Legendarios &amp; <span class="text-[#ff1e42]">Máquinas Míticas</span>
+            </h2>
+          </div>
+          <span class="font-jp text-base font-bold text-slate-400">湾岸の伝説たち</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Máquina 1: Yoshida Specials Porsche 930 Turbo -->
+          <div class="midnight-card rounded-xl p-6 flex flex-col justify-between border-t-4 border-t-[#ff1e42]">
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <span class="font-mono-tech text-xs px-2.5 py-0.5 rounded bg-[#ff1e42]/20 text-[#ff1e42] font-bold">
+                  EL RIVAL ETERNO
+                </span>
+                <span class="font-mono-tech text-xs text-amber-300 font-bold">600+ HP</span>
+              </div>
+              <h3 class="font-racing text-xl font-bold text-white mb-2.5">
+                Yoshida Specials Porsche 930 Turbo
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                El auto real del presidente del Mid Night Club e inspiración directa del <strong class="text-white">"Blackbird"</strong> en <em>Wangan Midnight</em>. Un Porsche 911 Turbo negro modificado artesanalmente en Tokio para humillar superdeportivos europeos a <strong class="text-[#ff1e42]">+300 km/h</strong>.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-800 font-mono-tech text-xs flex justify-between">
+              <span class="text-slate-400">ESTATUS:</span>
+              <span class="text-white font-bold">LÍDER MID NIGHT CLUB</span>
+            </div>
+          </div>
+
+          <!-- Máquina 2: ABR Hosoki Fairlady Z32 / Mid Night GT-R -->
+          <div class="midnight-card rounded-xl p-6 flex flex-col justify-between border-t-4 border-t-amber-400">
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <span class="font-mono-tech text-xs px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">
+                  AERODINÁMICA EXTREMA
+                </span>
+                <span class="font-mono-tech text-xs text-amber-300 font-bold">325+ KM/H</span>
+              </div>
+              <h3 class="font-racing text-xl font-bold text-white mb-2.5">
+                ABR Hosoki Z32 &amp; Mid Night R32/R33
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Construcciones obsesionadas con la <strong class="text-white">estabilidad a velocidad terminal</strong>. Kits aerodinámicos ensanchados, pisos planos y relaciones de caja largas diseñadas exclusivamente para mantener el acelerador a fondo durante kilómetros sin despegar del asfalto.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-800 font-mono-tech text-xs flex justify-between">
+              <span class="text-slate-400">ESPECIALIDAD:</span>
+              <span class="text-amber-300 font-bold">TOP SPEED / WANGAN-SEN</span>
+            </div>
+          </div>
+
+          <!-- Máquina 3: Smokey Nagata / Top Secret & Mine's -->
+          <div class="midnight-card rounded-xl p-6 flex flex-col justify-between border-t-4 border-t-emerald-400">
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <span class="font-mono-tech text-xs px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">
+                  ESPÍRITU TUNER JDM
+                </span>
+                <span class="font-mono-tech text-xs text-emerald-300 font-bold">317 KM/H UK</span>
+              </div>
+              <h3 class="font-racing text-xl font-bold text-white mb-2.5">
+                Top Secret (Smokey Nagata) &amp; Mine's
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                El legado dorado de la era Wangan: desde los GT-R quirúrgicos de <strong class="text-white">Mine's</strong> hasta la hazaña legendaria de <strong class="text-emerald-300">Smokey Nagata</strong> llevando su Supra dorado (y luego sus GT-R) a más de 317 km/h en plena autopista A1 de Inglaterra.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-800 font-mono-tech text-xs flex justify-between">
+              <span class="text-slate-400">FILOSOFÍA:</span>
+              <span class="text-emerald-300 font-bold">SIN LÍMITES DE VELOCIDAD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DIAPOSITIVA 7: CIERRE — 300+ KM/H CLUB
+         ========================================================= -->
+    <section id="slide-6" class="slide" style="background: radial-gradient(circle at center, #121014 0%, #05060a 85%);">
+      <div class="max-w-4xl mx-auto text-center flex flex-col items-center pt-4">
+        <!-- Banner Oficial Mid Night + 300+ KM/H CLUB -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-7">
+          <div class="midnight-sticker px-5 py-1.5 rounded-sm">
+            <span class="font-midnight-banner text-lg sm:text-xl font-black text-white uppercase">MID NIGHT</span>
+          </div>
+          <div class="px-4 py-1.5 rounded-sm bg-amber-400 text-black font-racing text-sm sm:text-base font-black tracking-wider">
+            300+ KM/H CLUB
+          </div>
+        </div>
+
+        <!-- Cuatro aros rojos iluminados del Skyline GT-R en CSS puro -->
+        <div class="flex items-center justify-center gap-8 sm:gap-16 mb-8">
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="r34-taillight-outer">
+              <div class="r34-taillight-core"></div>
+            </div>
+            <div class="r34-taillight-inner">
+              <div class="r34-taillight-core"></div>
+            </div>
+          </div>
+
+          <div class="px-3.5 py-1.5 rounded border-2 border-slate-500 bg-black font-racing text-sm sm:text-base font-black tracking-widest text-white shadow-lg">
+            GT<span class="text-[#ff1e42]">-R</span>
+          </div>
+
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="r34-taillight-inner">
+              <div class="r34-taillight-core"></div>
+            </div>
+            <div class="r34-taillight-outer">
+              <div class="r34-taillight-core"></div>
+            </div>
+          </div>
+        </div>
+
+        <span class="font-mono-tech text-xs tracking-widest text-amber-400 uppercase mb-3">
+          VEREDICTO FINAL // TOKIO 03:30 AM
+        </span>
+
+        <blockquote class="font-racing text-xl sm:text-3xl md:text-4xl font-extrabold text-white leading-snug mb-9 max-w-3xl">
+          "La dopamina pasajera se olvida al amanecer. Escuchar un <span class="text-amber-400">RB26DETT a 8,500 RPM</span> bajo las luces de sodio de la Wangan es <span class="text-[#ff1e42]">eterno</span>."
+        </blockquote>
+
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior flotante de navegación -->
+  <nav id="bottomNav" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2 rounded-full bg-white/85 text-slate-900 backdrop-blur-md shadow-xl border border-pink-200 transition-all duration-300">
+    <button id="prevBtn" class="p-2 rounded-full hover:bg-black/10 disabled:opacity-30 cursor-pointer transition" aria-label="Diapositiva anterior">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+      </svg>
+    </button>
+
+    <span id="slideCounter" class="font-mono-tech text-xs md:text-sm font-bold px-2">
+      01 / 07
+    </span>
+
+    <button id="nextBtn" class="p-2 rounded-full hover:bg-black/10 disabled:opacity-30 cursor-pointer transition" aria-label="Siguiente diapositiva">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+      </svg>
+    </button>
+
+    <div class="h-4 w-px bg-current opacity-20 mx-0.5"></div>
+
+    <button id="fullscreenBtn" class="p-2 rounded-full hover:bg-black/10 cursor-pointer transition" title="Pantalla completa (F)">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
+      </svg>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // ESTADO Y CONTROL DE DIAPOSITIVAS
+    // =========================================================================
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let crtEnabled = true;
+
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const bottomNav = document.getElementById('bottomNav');
+    const deckContainer = document.getElementById('deckContainer');
+    const crtLayer = document.getElementById('crtLayer');
+    const vhsHud = document.getElementById('vhsHud');
+    const crtToggleBtn = document.getElementById('crtToggleBtn');
+
+    // =========================================================================
+    // SINTETIZADOR WEB AUDIO: RB26DETT REV LIMITER + TURBO FLUTTER ("SUTUTUTU")
+    // =========================================================================
+    function playEngineRevWithFlutter(duration = 1.45) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // 1. Rugido de 6 cilindros en línea (RB26DETT)
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const engineGain = ctx.createGain();
+        const engineFilter = ctx.createBiquadFilter();
+
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+
+        osc1.frequency.setValueAtTime(58, now);
+        osc1.frequency.exponentialRampToValueAtTime(255, now + 0.62);
+        // Rebote corte de inyección a 9,000 RPM
+        osc1.frequency.setValueAtTime(215, now + 0.68);
+        osc1.frequency.setValueAtTime(260, now + 0.76);
+        osc1.frequency.setValueAtTime(220, now + 0.84);
+        osc1.frequency.exponentialRampToValueAtTime(75, now + duration);
+
+        osc2.frequency.setValueAtTime(116, now);
+        osc2.frequency.exponentialRampToValueAtTime(510, now + 0.62);
+        osc2.frequency.exponentialRampToValueAtTime(150, now + duration);
+
+        engineFilter.type = 'lowpass';
+        engineFilter.frequency.setValueAtTime(850, now);
+        engineFilter.frequency.linearRampToValueAtTime(2800, now + 0.62);
+        engineFilter.frequency.linearRampToValueAtTime(600, now + duration);
+
+        engineGain.gain.setValueAtTime(0.01, now);
+        engineGain.gain.linearRampToValueAtTime(0.18, now + 0.12);
+        engineGain.gain.setValueAtTime(0.16, now + 0.85);
+        engineGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc1.connect(engineFilter);
+        osc2.connect(engineFilter);
+        engineFilter.connect(engineGain);
+        engineGain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration);
+        osc2.stop(now + duration);
+
+        // 2. Descarga Turbo Flutter clásico años 90 ("sutututu" al soltar gas en 0.88s)
+        const flutterStart = now + 0.86;
+        const pulses = 5;
+        for (let i = 0; i < pulses; i++) {
+          const t = flutterStart + i * 0.085;
+          const fOsc = ctx.createOscillator();
+          const fGain = ctx.createGain();
+          fOsc.type = 'sine';
+          fOsc.frequency.setValueAtTime(1650 - i * 140, t);
+          fOsc.frequency.exponentialRampToValueAtTime(920 - i * 90, t + 0.07);
+
+          const peak = 0.09 * Math.pow(0.75, i);
+          fGain.gain.setValueAtTime(0.001, t);
+          fGain.gain.linearRampToValueAtTime(peak, t + 0.015);
+          fGain.gain.exponentialRampToValueAtTime(0.0008, t + 0.075);
+
+          fOsc.connect(fGain);
+          fGain.connect(ctx.destination);
+          fOsc.start(t);
+          fOsc.stop(t + 0.08);
+        }
+      } catch (e) {
+        // Fallback silencioso si el navegador restringe Web Audio
+      }
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN Y CAMBIO DE ATMÓSFERA (PASTEL -> TOKIO 1995 WANGAN)
+    // =========================================================================
+    function updateAtmosphere() {
+      const isDecoySlide = currentSlide === 0;
+      if (isDecoySlide) {
+        progressBar.className = 'h-full transition-all duration-500 ease-out bg-pink-500';
+        bottomNav.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2 rounded-full bg-white/85 text-slate-900 backdrop-blur-md shadow-xl border border-pink-200 transition-all duration-300';
+        crtLayer.style.opacity = '0';
+        vhsHud.style.opacity = '0';
+        vhsHud.style.pointerEvents = 'none';
+      } else {
+        progressBar.className = 'h-full transition-all duration-500 ease-out bg-gradient-to-r from-amber-400 via-orange-500 to-[#ff1e42]';
+        bottomNav.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2 rounded-full bg-black/90 text-amber-300 backdrop-blur-md shadow-2xl border border-amber-400/50 transition-all duration-300';
+        crtLayer.style.opacity = crtEnabled ? '1' : '0';
+        vhsHud.style.opacity = '1';
+      }
+    }
+
+    function goToSlide(index, withGlitch = false) {
+      if (index < 0 || index >= totalSlides) return;
+
+      if (withGlitch) {
+        deckContainer.classList.add('glitch-active');
+        playEngineRevWithFlutter(1.35);
+        setTimeout(() => {
+          deckContainer.classList.remove('glitch-active');
+        }, 600);
+      }
+
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+
+      const pct = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${pct}%`;
+      slideCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      updateAtmosphere();
+    }
+
+    // Botón engaño de la Diapositiva 1
+    document.getElementById('baitRevealBtn').addEventListener('click', () => {
+      goToSlide(1, true);
+    });
+
+    // Toggle manual de efecto VHS CRT
+    crtToggleBtn.addEventListener('click', () => {
+      crtEnabled = !crtEnabled;
+      crtToggleBtn.textContent = crtEnabled ? 'VHS CRT: ON' : 'VHS CRT: OFF';
+      crtLayer.style.opacity = (crtEnabled && currentSlide > 0) ? '1' : '0';
+    });
+
+    // Controles de navegación
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1, currentSlide === 0));
+    document.getElementById('restartBtn').addEventListener('click', () => goToSlide(0));
+
+    // Pantalla completa
+    document.getElementById('fullscreenBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // Atajos de teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1, currentSlide === 0);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key.toLowerCase() === 'f') {
+        document.getElementById('fullscreenBtn').click();
+      }
+    });
+
+    // =========================================================================
+    // INTERACTIVIDAD DIAPOSITIVA 2: CLÚSTER DEFI / HKS 1995 (REV LIMITER)
+    // =========================================================================
+    const revLimiterBtn = document.getElementById('revLimiterBtn');
+    const rpmNeedle = document.getElementById('rpmNeedle');
+    const rpmArc = document.getElementById('rpmArc');
+    const rpmNumeric = document.getElementById('rpmNumeric');
+    const boostValue = document.getElementById('boostValue');
+    const oilTempVal = document.getElementById('oilTempVal');
+    const waterTempVal = document.getElementById('waterTempVal');
+    const speedVal = document.getElementById('speedVal');
+    const exhaustFlash = document.getElementById('exhaustFlash');
+    const slide1Content = document.getElementById('slide1Content');
+    const revStatusText = document.getElementById('revStatusText');
+    let isRevving = false;
+
+    revLimiterBtn.addEventListener('click', () => {
+      if (isRevving) return;
+      isRevving = true;
+      playEngineRevWithFlutter(1.45);
+
+      slide1Content.classList.add('rev-shake');
+      revStatusText.textContent = '¡OVERBOOST 1.65 kg/cm² — CORTE A 9,000 RPM!';
+      revStatusText.classList.add('text-[#ff1e42]', 'font-bold');
+
+      // Aguja al rojo vivo + telemetría Wangan
+      rpmNeedle.style.transform = 'rotate(112deg)';
+      rpmArc.style.strokeDashoffset = '15';
+      rpmArc.style.stroke = '#ff1e42';
+      rpmNumeric.textContent = '9,000 RPM';
+      rpmNumeric.className = 'font-racing text-lg font-black text-[#ff1e42] mt-2 tracking-wider';
+      boostValue.textContent = '1.65';
+      boostValue.className = 'font-racing text-xl font-black text-[#ff1e42] my-0.5';
+      oilTempVal.textContent = '106°C';
+      oilTempVal.className = 'text-amber-400 font-bold';
+      waterTempVal.textContent = '94°C';
+      speedVal.textContent = '318 KM/H';
+      speedVal.className = 'text-[#ff1e42] font-bold';
+
+      const bounce1 = setTimeout(() => {
+        rpmNeedle.style.transform = 'rotate(96deg)';
+        rpmNumeric.textContent = '8,450 RPM';
+        exhaustFlash.classList.remove('backfire-burst');
+        void exhaustFlash.offsetWidth;
+        exhaustFlash.classList.add('backfire-burst');
+      }, 650);
+
+      const bounce2 = setTimeout(() => {
+        rpmNeedle.style.transform = 'rotate(115deg)';
+        rpmNumeric.textContent = '9,100 RPM';
+        speedVal.textContent = '324 KM/H';
+        exhaustFlash.classList.remove('backfire-burst');
+        void exhaustFlash.offsetWidth;
+        exhaustFlash.classList.add('backfire-burst');
+      }, 880);
+
+      setTimeout(() => {
+        clearTimeout(bounce1);
+        clearTimeout(bounce2);
+        slide1Content.classList.remove('rev-shake');
+        rpmNeedle.style.transform = 'rotate(-115deg)';
+        rpmArc.style.strokeDashoffset = '335';
+        rpmArc.style.stroke = '#ffb703';
+        rpmNumeric.textContent = '1,100 RPM';
+        rpmNumeric.className = 'font-racing text-lg font-black text-amber-400 mt-2 tracking-wider';
+        boostValue.textContent = '0.00';
+        boostValue.className = 'font-racing text-xl font-black text-amber-400 my-0.5';
+        oilTempVal.textContent = '88°C';
+        oilTempVal.className = 'text-emerald-400 font-bold';
+        waterTempVal.textContent = '82°C';
+        speedVal.textContent = '0 KM/H';
+        speedVal.className = 'text-amber-400 font-bold';
+        revStatusText.textContent = '[Presiona para corte a 9,000 RPM + Turbo Flutter]';
+        revStatusText.classList.remove('text-[#ff1e42]', 'font-bold');
+        isRevving = false;
+      }, 1550);
+    });
+
+    // =========================================================================
+    // INTERACTIVIDAD DIAPOSITIVA 5: GENERACIONES GT-R (BEST MOTORING / GT2)
+    // =========================================================================
+    const gtrData = {
+      r32: {
+        badge: 'EL MONSTRUO DE GRUPO A',
+        year: '1989 – 1994',
+        title: 'Nissan Skyline GT-R (BNR32)',
+        desc: 'Nacido exclusivamente para dominar las carreras de turismos Grupo A. Invicto en las 29 carreras disputadas en Japón (1990–1993) y favorito absoluto de los primeros miembros del Mid Night Club por su ligereza y brutal potencial de modificación.',
+        engine: 'RB26DETT L6',
+        drive: '1,430 kg / AWD',
+        record: '29 / 29 Victorias',
+        jp: 'スカイライン GT-R (R32)',
+        code: 'CHASIS: BNR32 // HOMOLOGACIÓN GRUPO A'
+      },
+      r33: {
+        badge: 'EL REY DE LA WANGAN / SUB-8',
+        year: '1995 – 1998',
+        title: 'Nissan Skyline GT-R (BCNR33)',
+        desc: 'Su batalla más larga y reparto de pesos optimizado lo convirtieron en el chasis más estable a más de 300 km/h en la autopista Bayshore. Primer coche de producción en bajar de 8 minutos en Nürburgring Nordschleife (7:59).',
+        engine: 'RB26DETT L6',
+        drive: '1,530 kg / AWD',
+        record: '7:59 Nürburgring',
+        jp: 'スカイライン GT-R (R33)',
+        code: 'CHASIS: BCNR33 // ESTABILIDAD BAYSHORE'
+      },
+      r34: {
+        badge: 'LA OBRA MAESTRA MFD',
+        year: '1999 – 2002',
+        title: 'Nissan Skyline GT-R (BNR34)',
+        desc: 'La cúspide analógico-digital de la era JDM. Chasis ultrarrígido, difusor inferior de fibra de carbono, caja Getrag de 6 velocidades y la icónica pantalla multifunción MFD con telemetría de turbo y fuerzas G en tiempo real.',
+        engine: 'RB26DETT L6',
+        drive: '1,540 kg / AWD',
+        record: 'MFD Telemetría',
+        jp: 'スカイライン GT-R (R34)',
+        code: 'CHASIS: BNR34 // BAYSIDE BLUE LEGEND'
+      },
+      r35: {
+        badge: 'EL LEGADO MODERNO',
+        year: '2007 – 2025',
+        title: 'Nissan GT-R (CBA-R35)',
+        desc: 'Heredero espiritual de los fantasmas de la Wangan. Abandona el apellido Skyline para convertirse en un devorador de superdeportivos con el motor V6 biturbo VR38DETT ensamblado a mano en sala limpia por maestros Takumi.',
+        engine: 'VR38DETT V6',
+        drive: '1,740 kg / AWD',
+        record: '0-100 en 2.8 seg',
+        jp: '日産 GT-R (R35)',
+        code: 'CHASIS: CBA-R35 // ENSAMBLADO TAKUMI'
+      }
+    };
+
+    const tabButtons = document.querySelectorAll('.gtr-tab');
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-gen');
+        const info = gtrData[key];
+        if (!info) return;
+
+        tabButtons.forEach((b) => {
+          b.className = 'gtr-tab cursor-pointer px-4 py-3 rounded-lg font-racing text-xs sm:text-sm font-bold border border-slate-700 bg-slate-900/90 text-slate-400 hover:text-white transition-all';
+        });
+        btn.className = 'gtr-tab cursor-pointer px-4 py-3 rounded-lg font-racing text-xs sm:text-sm font-black border-2 border-amber-400 bg-amber-400/20 text-amber-300 shadow-lg shadow-amber-500/10 transition-all';
+
+        document.getElementById('genBadge').textContent = info.badge;
+        document.getElementById('genYear').textContent = info.year;
+        document.getElementById('genTitle').textContent = info.title;
+        document.getElementById('genDesc').textContent = info.desc;
+        document.getElementById('genEngine').textContent = info.engine;
+        document.getElementById('genDrive').textContent = info.drive;
+        document.getElementById('genRecord').textContent = info.record;
+        document.getElementById('genJpTag').textContent = info.jp;
+        document.getElementById('genCodeTag').textContent = info.code;
+      });
+    });
+  </script>
+</body>
+</html>
