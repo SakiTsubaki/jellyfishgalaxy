@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Los Electrodomésticos con Más Actitud Pasivo-Agresiva</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk (títulos Neo-Brutalistas) & Inter (lectura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Canvas Confetti para el cierre -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF5',
+            ink: '#121212',
+            tierS: '#FF4D4D',
+            tierA: '#FF9F1C',
+            tierB: '#FFE66D',
+            tierC: '#4ECDC4',
+            lilac: '#C4B5FD',
+            mint: '#86EFAC',
+            sky: '#93C5FD',
+          },
+          boxShadow: {
+            brutal: '6px 6px 0px 0px #121212',
+            'brutal-sm': '4px 4px 0px 0px #121212',
+            'brutal-lg': '10px 10px 0px 0px #121212',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Patrón de fondo sutil estilo cuaderno de laboratorio */
+    body {
+      background-color: #FFFDF5;
+      background-image: radial-gradient(#121212 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #121212;
+      overflow-x: hidden;
+    }
+
+    /* Transiciones suaves entre diapositivas */
+    .slide {
+      display: none;
+      animation: slideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Animación sutil para los ojos sospechosos de las ilustraciones */
+    @keyframes sideEye {
+      0%, 40%, 100% { transform: translateX(0); }
+      50%, 90% { transform: translateX(4px); }
+    }
+    .eye-pupil {
+      animation: sideEye 4s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    /* Estilo Neo-Brutalista para botones interactivos */
+    .btn-brutal {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-brutal:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px 0px #121212;
+    }
+    .btn-brutal:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px 0px #121212;
+    }
+
+    /* Slider personalizado Neo-Brutalista */
+    input[type="range"].brutal-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      background: #FFFDF5;
+      border: 3px solid #121212;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].brutal-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FF4D4D;
+      border: 3px solid #121212;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- BARRA SUPERIOR: Progreso + Índice Rápido -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b-4 border-ink px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo / Título corto -->
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-9 h-9 bg-tierS text-cream font-display font-bold border-2 border-ink rounded-lg shadow-brutal-sm">
+          PP
+        </span>
+        <span class="font-display font-bold text-sm sm:text-base hidden sm:inline">
+          Tier List Psicológica de Electrodomésticos
+        </span>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div class="flex-1 max-w-xs sm:max-w-sm mx-2">
+        <div class="w-full h-4 bg-white border-2 border-ink rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-mint transition-all duration-300" style="width: 14.28%;"></div>
+        </div>
+      </div>
+
+      <!-- Contador y menú de índice rápido -->
+      <div class="flex items-center gap-2">
+        <span id="slideCounter" class="font-display font-bold text-sm bg-tierB border-2 border-ink px-2.5 py-1 rounded-lg">
+          1 / 7
+        </span>
+        <div class="relative">
+          <button id="indexToggle" class="btn-brutal bg-lilac border-2 border-ink px-3 py-1 rounded-lg font-display font-bold text-sm shadow-brutal-sm flex items-center gap-1.5">
+            <span>Índice</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <!-- Dropdown -->
+          <div id="indexMenu" class="hidden absolute right-0 mt-2 w-64 bg-cream border-4 border-ink rounded-xl shadow-brutal overflow-hidden z-50">
+            <ul class="divide-y-2 divide-ink text-sm font-semibold">
+              <li><button onclick="goToSlide(0)" class="w-full text-left px-4 py-2.5 hover:bg-tierB transition">1. Portada: Diagnóstico Clínico</button></li>
+              <li><button onclick="goToSlide(1)" class="w-full text-left px-4 py-2.5 hover:bg-tierB transition">2. Metodología Científica</button></li>
+              <li><button onclick="goToSlide(2)" class="w-full text-left px-4 py-2.5 hover:bg-tierB transition">3. Tier S: Enemigos Públicos #1</button></li>
+              <li><button onclick="goToSlide(3)" class="w-full text-left px-4 py-2.5 hover:bg-tierB transition">4. Tier A: Manipulación Emocional</button></li>
+              <li><button onclick="goToSlide(4)" class="w-full text-left px-4 py-2.5 hover:bg-tierB transition">5. Tier B: Saboteadores Silenciosos</button></li>
+              <li><button onclick="goToSlide(5)" class="w-full text-left px-4 py-2.5 hover:bg-tierB transition">6. Tier List Completa Interactiva</button></li>
+              <li><button onclick="goToSlide(6)" class="w-full text-left px-4 py-2.5 hover:bg-tierB transition">7. Cierre y Diagnóstico Final</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL DE DIAPOSITIVAS -->
+  <main class="flex-1 flex items-center justify-center px-4 py-6 sm:py-10">
+    <div class="w-full max-w-6xl">
+
+      <!-- ==================== DIAPOSITIVA 1: PORTADA ==================== -->
+      <section class="slide active flex-col items-center justify-center" data-slide="0">
+        <div class="w-full bg-white border-4 border-ink rounded-3xl shadow-brutal-lg p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Texto principal -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-5">
+            <span class="inline-block bg-tierB border-2 border-ink px-4 py-1.5 rounded-full font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-brutal-sm">
+              🎉 Edición PowerPoint Party
+            </span>
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+              Los Electrodomésticos con Más Actitud <span class="bg-tierS text-white px-2 inline-block -rotate-1 border-2 border-ink rounded-lg">Pasivo-Agresiva</span>
+            </h1>
+            <p class="text-lg sm:text-xl font-medium text-neutral-700 border-l-4 border-ink pl-4">
+              Una Tier List Psicológica: Diagnóstico clínico del sabotaje doméstico moderno.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="nextSlide()" class="btn-brutal bg-mint border-4 border-ink px-6 py-3 rounded-xl font-display font-bold text-base sm:text-lg shadow-brutal-sm flex items-center gap-2">
+                Iniciar Diagnóstico
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+              <span class="text-xs font-semibold text-neutral-600 bg-neutral-100 border-2 border-ink px-3 py-2 rounded-lg">
+                Usa las flechas ⬅️ ➡️
+              </span>
+            </div>
+          </div>
+
+          <!-- Ilustración SVG: Impresora sospechosa -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="bg-lilac/60 border-4 border-ink rounded-3xl p-5 shadow-brutal w-full max-w-sm float-slow">
+              <svg viewBox="0 0 260 240" class="w-full h-auto" aria-label="Impresora mirando con ojos sospechosos">
+                <!-- Bandeja de papel superior -->
+                <polygon points="65,65 195,65 205,22 55,22" fill="#FFFFFF" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+                <line x1="80" y1="36" x2="175" y2="36" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+                <line x1="80" y1="48" x2="150" y2="48" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+                <!-- Cuerpo principal -->
+                <rect x="25" y="65" width="210" height="110" rx="18" fill="#F1F5F9" stroke="#121212" stroke-width="6"/>
+                <!-- Franja frontal -->
+                <rect x="25" y="135" width="210" height="40" rx="12" fill="#CBD5E1" stroke="#121212" stroke-width="5"/>
+                <!-- Luz roja malévola -->
+                <circle cx="205" cy="90" r="8" fill="#FF4D4D" stroke="#121212" stroke-width="3"/>
+                <circle cx="182" cy="90" r="6" fill="#FFE66D" stroke="#121212" stroke-width="3"/>
+                <!-- Ojos entrecerrados sospechosos -->
+                <g>
+                  <!-- Ojo izquierdo -->
+                  <path d="M55,95 Q80,88 105,95 L105,114 Q80,120 55,114 Z" fill="#FFFFFF" stroke="#121212" stroke-width="4"/>
+                  <circle class="eye-pupil" cx="84" cy="105" r="7" fill="#121212"/>
+                  <!-- Ceja malvada -->
+                  <line x1="50" y1="84" x2="108" y2="94" stroke="#121212" stroke-width="6" stroke-linecap="round"/>
+                  <!-- Ojo derecho -->
+                  <path d="M118,95 Q143,88 168,95 L168,114 Q143,120 118,114 Z" fill="#FFFFFF" stroke="#121212" stroke-width="4"/>
+                  <circle class="eye-pupil" cx="147" cy="105" r="7" fill="#121212"/>
+                  <!-- Ceja malvada -->
+                  <line x1="115" y1="94" x2="173" y2="84" stroke="#121212" stroke-width="6" stroke-linecap="round"/>
+                </g>
+                <!-- Boca/ranura con hoja atascada -->
+                <rect x="60" y="148" width="140" height="12" rx="4" fill="#121212"/>
+                <path d="M75,154 L185,154 L175,210 L85,210 Z" fill="#FFFFFF" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+                <!-- Texto gracioso en el papel -->
+                <text x="130" y="180" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#FF4D4D">NO MAGENTA</text>
+                <text x="130" y="198" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#121212">(aunque pediste B/N)</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DIAPOSITIVA 2: METODOLOGÍA ==================== -->
+      <section class="slide flex-col gap-6" data-slide="1">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="bg-sky border-2 border-ink px-3 py-1 rounded-full font-display font-bold text-xs uppercase shadow-brutal-sm">Diapositiva 02</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2">Metodología Científica</h2>
+          </div>
+          <p class="font-medium text-sm sm:text-base bg-white border-2 border-ink px-4 py-2 rounded-xl shadow-brutal-sm">
+            Estudio riguroso basado en traumas cotidianos (n = todos nosotros)
+          </p>
+        </div>
+
+        <!-- Bento Grid de 3 métricas + Simulador -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Métrica 1 -->
+          <div class="bg-tierB border-4 border-ink rounded-2xl p-6 shadow-brutal flex flex-col justify-between gap-3">
+            <div class="w-12 h-12 bg-white border-3 border-ink rounded-xl flex items-center justify-center text-2xl shadow-brutal-sm">⏱️</div>
+            <h3 class="font-display font-bold text-2xl">Timing de Traición</h3>
+            <p class="font-medium text-sm sm:text-base">
+              Capacidad del aparato para fallar <strong>exclusivamente</strong> cuando vas tarde, tienes hambre o estás en una llamada importante.
+            </p>
+          </div>
+
+          <!-- Métrica 2 -->
+          <div class="bg-lilac border-4 border-ink rounded-2xl p-6 shadow-brutal flex flex-col justify-between gap-3">
+            <div class="w-12 h-12 bg-white border-3 border-ink rounded-xl flex items-center justify-center text-2xl shadow-brutal-sm">Gas</div>
+            <h3 class="font-display font-bold text-2xl">Nivel de Gaslighting</h3>
+            <p class="font-medium text-sm sm:text-base">
+              Qué tanto te hace dudar de tu propia cordura: <em>"Falta 1 minuto"</em>, <em>"No detecto papel"</em>, o <em>"Yo nunca me comí ese calcetín"</em>.
+            </p>
+          </div>
+
+          <!-- Métrica 3 -->
+          <div class="bg-tierC border-4 border-ink rounded-2xl p-6 shadow-brutal flex flex-col justify-between gap-3">
+            <div class="w-12 h-12 bg-white border-3 border-ink rounded-xl flex items-center justify-center text-2xl shadow-brutal-sm">💔</div>
+            <h3 class="font-display font-bold text-2xl">Daño Emocional</h3>
+            <p class="font-medium text-sm sm:text-base">
+              Ganas acumuladas de hablarle con tono pasivo-agresivo, desconectarlo violentamente o mudarte a una cabaña en el bosque.
+            </p>
+          </div>
+
+          <!-- Simulador Interactivo (Bento ancho) -->
+          <div class="md:col-span-3 bg-white border-4 border-ink rounded-2xl p-6 shadow-brutal">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="flex-1">
+                <h3 class="font-display font-bold text-xl sm:text-2xl mb-1">
+                  🧪 Simulador en vivo: ¿Qué tanta prisa tienes hoy?
+                </h3>
+                <p class="text-sm text-neutral-700 mb-4">
+                  Mueve la barra para observar cómo los electrodomésticos detectan tu cortisol y ajustan su hostilidad.
+                </p>
+                <input id="rushSlider" type="range" min="0" max="100" value="35" class="brutal-range">
+                <div class="flex justify-between text-xs font-bold mt-2">
+                  <span>Domingo zen</span>
+                  <span>Un poco apurado</span>
+                  <span>¡SALGO EN 3 MINUTOS!</span>
+                </div>
+              </div>
+
+              <!-- Resultado del simulador -->
+              <div id="simBox" class="md:w-80 bg-mint border-4 border-ink rounded-xl p-4 shadow-brutal-sm transition-colors duration-200">
+                <div class="text-xs font-bold uppercase tracking-wider mb-1">Nivel de sabotaje predicho</div>
+                <div id="simPercent" class="font-display font-bold text-3xl">35%</div>
+                <p id="simMessage" class="text-sm font-semibold mt-1">
+                  Los aparatos fingen ser tus amigos. Aprovecha para imprimir.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DIAPOSITIVA 3: TIER S ==================== -->
+      <section class="slide flex-col gap-6" data-slide="2">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="bg-tierS text-white border-3 border-ink px-4 py-1.5 rounded-xl font-display font-bold text-xl shadow-brutal-sm">TIER S</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Enemigos Públicos #1</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- TARJETA: LA IMPRESORA -->
+          <div class="bg-white border-4 border-ink rounded-3xl p-6 shadow-brutal flex flex-col gap-4">
+            <div class="bg-red-100 border-3 border-ink rounded-2xl p-4 flex items-center justify-center">
+              <svg viewBox="0 0 240 160" class="w-full max-w-[260px] h-auto" aria-label="Ilustración cómica de impresora enojada">
+                <!-- Hojas volando -->
+                <rect x="20" y="25" width="38" height="48" rx="4" transform="rotate(-15 39 49)" fill="#FFFFFF" stroke="#121212" stroke-width="4"/>
+                <rect x="182" y="20" width="38" height="48" rx="4" transform="rotate(18 201 44)" fill="#FFFFFF" stroke="#121212" stroke-width="4"/>
+                <!-- Cuerpo -->
+                <rect x="45" y="45" width="150" height="82" rx="14" fill="#E2E8F0" stroke="#121212" stroke-width="5"/>
+                <!-- Cejas de villano -->
+                <line x1="72" y1="68" x2="110" y2="79" stroke="#121212" stroke-width="6" stroke-linecap="round"/>
+                <line x1="168" y1="68" x2="130" y2="79" stroke="#121212" stroke-width="6" stroke-linecap="round"/>
+                <!-- Ojos -->
+                <circle cx="92" cy="88" r="10" fill="#FFFFFF" stroke="#121212" stroke-width="4"/>
+                <circle class="eye-pupil" cx="94" cy="88" r="4.5" fill="#FF4D4D"/>
+                <circle cx="148" cy="88" r="10" fill="#FFFFFF" stroke="#121212" stroke-width="4"/>
+                <circle class="eye-pupil" cx="150" cy="88" r="4.5" fill="#FF4D4D"/>
+                <!-- Papel atorado -->
+                <rect x="70" y="112" width="100" height="36" rx="3" fill="#FFF" stroke="#121212" stroke-width="4"/>
+                <path d="M70,126 L170,136" stroke="#FF4D4D" stroke-width="4" stroke-dasharray="6 4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display font-bold text-2xl">La Impresora</h3>
+                <span class="bg-tierS text-white text-xs font-bold px-2.5 py-1 rounded-lg border-2 border-ink">PSICÓPATA</span>
+              </div>
+              <p class="font-medium text-neutral-800 mb-3">
+                “Huele tu miedo cuando tienes prisa, pide tinta <strong>magenta</strong> para imprimir un PDF en blanco y negro.”
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Timing<br><span class="text-tierS text-sm">10/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Gaslighting<br><span class="text-tierS text-sm">10/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Daño<br><span class="text-tierS text-sm">∞/10</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TARJETA: EL MICROONDAS -->
+          <div class="bg-white border-4 border-ink rounded-3xl p-6 shadow-brutal flex flex-col gap-4">
+            <div class="bg-amber-100 border-3 border-ink rounded-2xl p-4 flex items-center justify-center">
+              <svg viewBox="0 0 240 160" class="w-full max-w-[260px] h-auto" aria-label="Ilustración cómica de microondas malvado">
+                <!-- Cuerpo -->
+                <rect x="24" y="28" width="192" height="106" rx="14" fill="#F8FAFC" stroke="#121212" stroke-width="5"/>
+                <!-- Puerta / pantalla -->
+                <rect x="38" y="42" width="122" height="78" rx="8" fill="#1E293B" stroke="#121212" stroke-width="4"/>
+                <!-- Interior contrastado: fuego afuera, hielo adentro -->
+                <circle cx="99" cy="84" r="24" fill="#FF4D4D" opacity="0.85"/>
+                <polygon points="99,64 114,84 99,104 84,84" fill="#93C5FD" stroke="#FFFFFF" stroke-width="2"/>
+                <!-- Ojos traviesos en la ventana -->
+                <circle cx="76" cy="58" r="6" fill="#FFE66D"/>
+                <circle cx="122" cy="58" r="6" fill="#FFE66D"/>
+                <!-- Panel derecho -->
+                <rect x="172" y="42" width="32" height="24" rx="4" fill="#4ECDC4" stroke="#121212" stroke-width="3"/>
+                <text x="188" y="59" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="#121212">00:00</text>
+                <!-- Botones -->
+                <circle cx="188" cy="84" r="8" fill="#FF9F1C" stroke="#121212" stroke-width="3"/>
+                <rect x="174" y="102" width="28" height="12" rx="4" fill="#FF4D4D" stroke="#121212" stroke-width="3"/>
+                <!-- Patas -->
+                <rect x="42" y="134" width="22" height="10" rx="3" fill="#121212"/>
+                <rect x="176" y="134" width="22" height="10" rx="3" fill="#121212"/>
+                <!-- Etiqueta -->
+                <text x="99" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="10" fill="#FFE66D">500°C / -10°C</text>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display font-bold text-2xl">El Microondas</h3>
+                <span class="bg-tierS text-white text-xs font-bold px-2.5 py-1 rounded-lg border-2 border-ink">TÉRMICO CRUEL</span>
+              </div>
+              <p class="font-medium text-neutral-800 mb-3">
+                “Calienta el plato a <strong>500°C</strong> y deja el centro de la comida congelado. Además pita a las 3:00 AM como alarma nuclear.”
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Timing<br><span class="text-tierS text-sm">9.5/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Gaslighting<br><span class="text-tierS text-sm">9/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Daño<br><span class="text-tierS text-sm">10/10</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DIAPOSITIVA 4: TIER A ==================== -->
+      <section class="slide flex-col gap-6" data-slide="3">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="bg-tierA text-ink border-3 border-ink px-4 py-1.5 rounded-xl font-display font-bold text-xl shadow-brutal-sm">TIER A</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Manipulación Emocional</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- TARJETA: LA LAVADORA -->
+          <div class="bg-white border-4 border-ink rounded-3xl p-6 shadow-brutal flex flex-col gap-4">
+            <div class="bg-sky/40 border-3 border-ink rounded-2xl p-4 flex items-center justify-center">
+              <svg viewBox="0 0 240 160" class="w-full max-w-[260px] h-auto" aria-label="Ilustración cómica de lavadora ladrona de calcetines">
+                <!-- Cuerpo -->
+                <rect x="52" y="16" width="136" height="132" rx="14" fill="#FFFFFF" stroke="#121212" stroke-width="5"/>
+                <!-- Panel superior -->
+                <rect x="52" y="16" width="136" height="32" rx="10" fill="#E2E8F0" stroke="#121212" stroke-width="4"/>
+                <rect x="66" y="25" width="46" height="14" rx="3" fill="#121212"/>
+                <text x="89" y="36" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="10" fill="#4ECDC4">2 MIN</text>
+                <circle cx="164" cy="32" r="9" fill="#FF9F1C" stroke="#121212" stroke-width="3"/>
+                <!-- Tambor -->
+                <circle cx="120" cy="96" r="40" fill="#93C5FD" stroke="#121212" stroke-width="5"/>
+                <circle cx="120" cy="96" r="30" fill="#60A5FA" stroke="#121212" stroke-width="3"/>
+                <!-- Ojos coquetos/malvados -->
+                <path d="M98,90 Q106,82 114,90" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+                <path d="M126,90 Q134,82 142,90" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+                <!-- Calcetín desapareciendo -->
+                <path d="M112,102 L128,102 L128,116 L138,120 L132,126 L112,118 Z" fill="#FFE66D" stroke="#121212" stroke-width="3"/>
+                <!-- Burbuja -->
+                <circle cx="182" cy="70" r="8" fill="#FFFFFF" stroke="#121212" stroke-width="2.5"/>
+                <circle cx="195" cy="54" r="5" fill="#FFFFFF" stroke="#121212" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display font-bold text-2xl">La Lavadora</h3>
+                <span class="bg-tierA text-ink text-xs font-bold px-2.5 py-1 rounded-lg border-2 border-ink">MENTIROSA CRÓNICA</span>
+              </div>
+              <p class="font-medium text-neutral-800 mb-3">
+                “Te hace creer que faltan <strong>2 minutos</strong>… durante 25 minutos seguidos.” Además cobra un impuesto secreto de un calcetín por ciclo.
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Timing<br><span class="text-tierA text-sm">9/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Gaslighting<br><span class="text-tierA text-sm">10/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Daño<br><span class="text-tierA text-sm">8/10</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TARJETA: LA REGADERA -->
+          <div class="bg-white border-4 border-ink rounded-3xl p-6 shadow-brutal flex flex-col gap-4">
+            <div class="bg-cyan-100 border-3 border-ink rounded-2xl p-4 flex items-center justify-center">
+              <svg viewBox="0 0 240 160" class="w-full max-w-[260px] h-auto" aria-label="Ilustración cómica de regadera bipolar">
+                <!-- Tubo -->
+                <path d="M55,140 L55,48 Q55,24 85,24 L132,24" fill="none" stroke="#64748B" stroke-width="12" stroke-linecap="round"/>
+                <path d="M55,140 L55,48 Q55,24 85,24 L132,24" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+                <!-- Cabezal -->
+                <path d="M124,18 L156,42 L134,58 L112,32 Z" fill="#CBD5E1" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+                <!-- Ojo malvado en el cabezal -->
+                <circle cx="132" cy="36" r="5" fill="#121212"/>
+                <circle cx="134" cy="35" r="2" fill="#FFFFFF"/>
+                <!-- Chorros bipolares: mitad azul hielo, mitad rojo lava -->
+                <line x1="126" y1="62" x2="102" y2="128" stroke="#3B82F6" stroke-width="6" stroke-linecap="round"/>
+                <line x1="138" y1="58" x2="128" y2="132" stroke="#3B82F6" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6"/>
+                <line x1="148" y1="54" x2="156" y2="132" stroke="#FF4D4D" stroke-width="6" stroke-linecap="round"/>
+                <line x1="158" y1="48" x2="180" y2="126" stroke="#FF9F1C" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6"/>
+                <!-- Etiquetas -->
+                <text x="92" y="148" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="#1D4ED8">ÁRTICO</text>
+                <text x="172" y="148" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="#DC2626">MORDOR</text>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display font-bold text-2xl">La Regadera / Calentador</h3>
+                <span class="bg-tierA text-ink text-xs font-bold px-2.5 py-1 rounded-lg border-2 border-ink">BIPOLAR</span>
+              </div>
+              <p class="font-medium text-neutral-800 mb-3">
+                “Congela tu alma o te bautiza en lava volcánica solo por mover la perilla <strong>1 milímetro</strong> a la izquierda.”
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Timing<br><span class="text-tierA text-sm">9.5/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Gaslighting<br><span class="text-tierA text-sm">7.5/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Daño<br><span class="text-tierA text-sm">9/10</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DIAPOSITIVA 5: TIER B ==================== -->
+      <section class="slide flex-col gap-6" data-slide="4">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="bg-tierB text-ink border-3 border-ink px-4 py-1.5 rounded-xl font-display font-bold text-xl shadow-brutal-sm">TIER B</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">Saboteadores Silenciosos</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- TARJETA: EL TOSTADOR -->
+          <div class="bg-white border-4 border-ink rounded-3xl p-6 shadow-brutal flex flex-col gap-4">
+            <div class="bg-yellow-100 border-3 border-ink rounded-2xl p-4 flex items-center justify-center">
+              <svg viewBox="0 0 240 160" class="w-full max-w-[260px] h-auto" aria-label="Ilustración cómica de tostador quemando pan">
+                <!-- Humo -->
+                <path d="M90,26 Q80,14 94,8" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+                <path d="M120,24 Q130,12 116,6" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+                <path d="M150,26 Q142,14 156,8" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+                <!-- Pan carbonizado saliendo -->
+                <rect x="78" y="34" width="84" height="44" rx="12" fill="#292524" stroke="#121212" stroke-width="4"/>
+                <!-- Cuerpo tostador -->
+                <rect x="52" y="64" width="136" height="76" rx="18" fill="#E2E8F0" stroke="#121212" stroke-width="5"/>
+                <!-- Palanca -->
+                <rect x="188" y="88" width="14" height="10" rx="4" fill="#FF4D4D" stroke="#121212" stroke-width="3"/>
+                <!-- Ojos smug (sonrisa cínica) -->
+                <path d="M84,96 Q96,88 108,96" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+                <path d="M132,96 Q144,88 156,96" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+                <path d="M108,116 Q120,124 132,114" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display font-bold text-2xl">El Tostador</h3>
+                <span class="bg-tierB text-ink text-xs font-bold px-2.5 py-1 rounded-lg border-2 border-ink">DRAMÁTICO</span>
+              </div>
+              <p class="font-medium text-neutral-800 mb-3">
+                “Nivel 3 es pan tibio sin esperanza; Nivel <strong>3.1 es carbón volcánico</strong> con olor a incendio forestal.”
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Timing<br><span class="text-neutral-900 text-sm">7/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Gaslighting<br><span class="text-neutral-900 text-sm">6/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Daño<br><span class="text-neutral-900 text-sm">6.5/10</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TARJETA: EL REFRIGERADOR -->
+          <div class="bg-white border-4 border-ink rounded-3xl p-6 shadow-brutal flex flex-col gap-4">
+            <div class="bg-emerald-100 border-3 border-ink rounded-2xl p-4 flex items-center justify-center">
+              <svg viewBox="0 0 240 160" class="w-full max-w-[260px] h-auto" aria-label="Ilustración cómica de refrigerador que pita">
+                <!-- Cuerpo -->
+                <rect x="68" y="14" width="104" height="132" rx="14" fill="#F1F5F9" stroke="#121212" stroke-width="5"/>
+                <!-- División congelador -->
+                <line x1="68" y1="62" x2="172" y2="62" stroke="#121212" stroke-width="4"/>
+                <!-- Manijas -->
+                <rect x="80" y="30" width="8" height="22" rx="4" fill="#64748B" stroke="#121212" stroke-width="2.5"/>
+                <rect x="80" y="76" width="8" height="36" rx="4" fill="#64748B" stroke="#121212" stroke-width="2.5"/>
+                <!-- Ojos juzgándote -->
+                <circle cx="116" cy="88" r="7" fill="#FFFFFF" stroke="#121212" stroke-width="3"/>
+                <circle class="eye-pupil" cx="118" cy="88" r="3" fill="#121212"/>
+                <circle cx="144" cy="88" r="7" fill="#FFFFFF" stroke="#121212" stroke-width="3"/>
+                <circle class="eye-pupil" cx="146" cy="88" r="3" fill="#121212"/>
+                <!-- Ondas de pitido desesperado -->
+                <path d="M180,76 Q192,88 180,100" fill="none" stroke="#FF4D4D" stroke-width="4" stroke-linecap="round"/>
+                <path d="M192,66 Q210,88 192,110" fill="none" stroke="#FF4D4D" stroke-width="4" stroke-linecap="round"/>
+                <text x="196" y="54" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="#FF4D4D">BEEP!</text>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display font-bold text-2xl">El Refrigerador</h3>
+                <span class="bg-tierB text-ink text-xs font-bold px-2.5 py-1 rounded-lg border-2 border-ink">INTENSITO</span>
+              </div>
+              <p class="font-medium text-neutral-800 mb-3">
+                “Si dejas la puerta abierta <strong>4 segundos</strong> para pensar en la vida, te regaña con un pitido desesperado e indignado.”
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Timing<br><span class="text-neutral-900 text-sm">6/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Gaslighting<br><span class="text-neutral-900 text-sm">5/10</span></div>
+                <div class="bg-cream border-2 border-ink rounded-lg p-2">Daño<br><span class="text-neutral-900 text-sm">7/10</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DIAPOSITIVA 6: TIER LIST INTERACTIVA ==================== -->
+      <section class="slide flex-col gap-5" data-slide="5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="bg-lilac border-2 border-ink px-3 py-1 rounded-full font-display font-bold text-xs uppercase shadow-brutal-sm">Diapositiva 06</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2">La Tier List Completa</h2>
+          </div>
+          <p class="font-bold text-sm bg-tierB border-2 border-ink px-3 py-1.5 rounded-lg shadow-brutal-sm">
+            👇 Haz clic en cualquier aparato para leer su frase pasivo-agresiva
+          </p>
+        </div>
+
+        <!-- Tablero visual de Tier List -->
+        <div class="bg-white border-4 border-ink rounded-3xl shadow-brutal overflow-hidden divide-y-4 divide-ink">
+          <!-- Fila S -->
+          <div class="flex flex-col sm:flex-row">
+            <div class="sm:w-24 bg-tierS text-white font-display font-bold text-3xl flex items-center justify-center py-3 sm:py-0 sm:border-r-4 border-b-4 sm:border-b-0 border-ink">S</div>
+            <div class="flex-1 p-3 flex flex-wrap gap-3 bg-red-50">
+              <button onclick="showQuote('printer')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">🖨️ Impresora</button>
+              <button onclick="showQuote('microwave')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">☢️ Microondas</button>
+              <button onclick="showQuote('router')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">📶 Módem / Router</button>
+            </div>
+          </div>
+
+          <!-- Fila A -->
+          <div class="flex flex-col sm:flex-row">
+            <div class="sm:w-24 bg-tierA text-ink font-display font-bold text-3xl flex items-center justify-center py-3 sm:py-0 sm:border-r-4 border-b-4 sm:border-b-0 border-ink">A</div>
+            <div class="flex-1 p-3 flex flex-wrap gap-3 bg-amber-50">
+              <button onclick="showQuote('washer')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">🧺 Lavadora</button>
+              <button onclick="showQuote('shower')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">🚿 Regadera</button>
+              <button onclick="showQuote('blender')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">🌪️ Licuadora</button>
+            </div>
+          </div>
+
+          <!-- Fila B -->
+          <div class="flex flex-col sm:flex-row">
+            <div class="sm:w-24 bg-tierB text-ink font-display font-bold text-3xl flex items-center justify-center py-3 sm:py-0 sm:border-r-4 border-b-4 sm:border-b-0 border-ink">B</div>
+            <div class="flex-1 p-3 flex flex-wrap gap-3 bg-yellow-50">
+              <button onclick="showQuote('toaster')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">🍞 Tostador</button>
+              <button onclick="showQuote('fridge')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">🧊 Refrigerador</button>
+              <button onclick="showQuote('coffee')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">☕ Cafetera</button>
+            </div>
+          </div>
+
+          <!-- Fila C -->
+          <div class="flex flex-col sm:flex-row">
+            <div class="sm:w-24 bg-tierC text-ink font-display font-bold text-3xl flex items-center justify-center py-3 sm:py-0 sm:border-r-4 border-b-4 sm:border-b-0 border-ink">C</div>
+            <div class="flex-1 p-3 flex flex-wrap gap-3 bg-teal-50">
+              <button onclick="showQuote('fan')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">🌀 Ventilador</button>
+              <button onclick="showQuote('airfryer')" class="btn-brutal bg-white border-3 border-ink px-4 py-2 rounded-xl font-bold shadow-brutal-sm flex items-center gap-2">🍟 Air Fryer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caja de frase revelada -->
+        <div id="quoteBox" class="bg-ink text-cream border-4 border-ink rounded-2xl p-5 shadow-brutal flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div id="quoteTitle" class="font-display font-bold text-tierB text-lg">Selecciona un electrodoméstico arriba</div>
+            <p id="quoteText" class="text-base sm:text-lg italic mt-1">
+              “Aquí aparecerá el pensamiento pasivo-agresivo que ese aparato jamás te diría en la cara.”
+            </p>
+          </div>
+          <span id="quoteBadge" class="self-start sm:self-center bg-tierS text-white font-display font-bold text-xs px-3 py-1.5 rounded-lg uppercase tracking-wider shrink-0">
+            Esperando víctima
+          </span>
+        </div>
+      </section>
+
+      <!-- ==================== DIAPOSITIVA 7: CIERRE ==================== -->
+      <section class="slide flex-col items-center justify-center" data-slide="6">
+        <div class="w-full max-w-4xl bg-white border-4 border-ink rounded-3xl shadow-brutal-lg p-8 sm:p-12 text-center flex flex-col items-center gap-6">
+          <span class="bg-mint border-2 border-ink px-4 py-1.5 rounded-full font-display font-bold text-sm uppercase shadow-brutal-sm">
+            Diagnóstico Final & Conclusión
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl leading-tight">
+            “Nunca demuestres <span class="bg-tierB px-2 border-2 border-ink rounded-lg">prisa</span> frente a una impresora.”
+          </h2>
+          <p class="text-lg sm:text-xl text-neutral-700 max-w-2xl">
+            Recuerda: las máquinas no se han rebelado porque sean inteligentes; se rebelaron porque ya se dieron cuenta de que dependes de ellas para tu café y tu quincena.
+          </p>
+
+          <!-- Botón de reacción / confeti -->
+          <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+            <button onclick="triggerParty()" class="btn-brutal bg-tierS text-white border-4 border-ink px-8 py-4 rounded-2xl font-display font-bold text-xl shadow-brutal flex items-center gap-2">
+              🎉 ¡Totalmente real!
+            </button>
+            <div class="bg-cream border-3 border-ink px-5 py-3 rounded-2xl font-display font-bold text-lg shadow-brutal-sm">
+              Votos de acuerdo: <span id="voteCount" class="text-tierS">0</span>
+            </div>
+          </div>
+
+          <button onclick="goToSlide(0)" class="text-sm font-bold underline decoration-2 underline-offset-4 hover:text-tierS transition pt-2">
+            Volver a la portada
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- BARRA INFERIOR: Controles Anterior / Siguiente -->
+  <footer class="bg-cream/95 border-t-4 border-ink px-4 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <button id="prevBtn" onclick="prevSlide()" class="btn-brutal bg-white border-3 border-ink px-5 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base shadow-brutal-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        Anterior
+      </button>
+
+      <div class="hidden sm:flex items-center gap-2" id="dotsContainer">
+        <!-- Puntos generados con JS -->
+      </div>
+
+      <button id="nextBtn" onclick="nextSlide()" class="btn-brutal bg-tierB border-3 border-ink px-5 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base shadow-brutal-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+        Siguiente
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- LÓGICA JAVASCRIPT -->
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let votes = 0;
+
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const indexToggle = document.getElementById('indexToggle');
+    const indexMenu = document.getElementById('indexMenu');
+
+    // Crear indicadores de puntos
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'w-3.5 h-3.5 rounded-full border-2 border-ink transition-all';
+      dot.setAttribute('aria-label', `Ir a diapositiva ${i + 1}`);
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    }
+
+    function updateUI() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+      });
+
+      const pct = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${pct}%`;
+      slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      const dots = dotsContainer.querySelectorAll('button');
+      dots.forEach((dot, idx) => {
+        dot.style.backgroundColor = idx === currentSlide ? '#FF4D4D' : '#FFFFFF';
+        dot.style.transform = idx === currentSlide ? 'scale(1.25)' : 'scale(1)';
+      });
+
+      // Cerrar menú si estaba abierto
+      indexMenu.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateUI();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateUI();
+      }
+    }
+
+    // Navegación con flechas del teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'Escape') indexMenu.classList.add('hidden');
+    });
+
+    // Toggle menú índice
+    indexToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      indexMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => indexMenu.classList.add('hidden'));
+
+    // Simulador de prisa (Diapositiva 2)
+    const rushSlider = document.getElementById('rushSlider');
+    const simPercent = document.getElementById('simPercent');
+    const simMessage = document.getElementById('simMessage');
+    const simBox = document.getElementById('simBox');
+
+    rushSlider.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      simPercent.textContent = `${val}%`;
+
+      if (val < 35) {
+        simBox.style.backgroundColor = '#86EFAC';
+        simMessage.textContent = 'Los aparatos fingen ser tus amigos. Aprovecha para imprimir.';
+      } else if (val < 75) {
+        simBox.style.backgroundColor = '#FFE66D';
+        simMessage.textContent = 'La lavadora acaba de alargar su ciclo 18 minutos extra sin aviso.';
+      } else {
+        simBox.style.backgroundColor = '#FF4D4D';
+        simBox.style.color = '#FFFFFF';
+        simMessage.textContent = 'ALERTA: La impresora ya pidió magenta y el microondas congeló el centro de tu comida.';
+        return;
+      }
+      simBox.style.color = '#121212';
+    });
+
+    // Frases pasivo-agresivas para la Tier List Interactiva (Diapositiva 6)
+    const quotes = {
+      printer: {
+        title: '🖨️ La Impresora',
+        text: '“¿Urgente para tu junta en 5 minutos? Qué pena. Me falta tinta amarilla para tu texto en negro.”',
+        badge: 'Tier S • Maldad Pura'
+      },
+      microwave: {
+        title: '☢️ El Microondas',
+        text: '“Te prometo que el tupper está hirviendo… así no notarás que el pollo adentro sigue en la era de hielo.”',
+        badge: 'Tier S • Física Hostil'
+      },
+      router: {
+        title: '📶 El Módem / Router',
+        text: '“Todo el día funcioné de lujo, pero justo cuando vas a hablar en Zoom me voy a reiniciar para reflexionar.”',
+        badge: 'Tier S • Traición Digital'
+      },
+      washer: {
+        title: '🧺 La Lavadora',
+        text: '“Dice 1 minuto porque técnicamente es un minuto… en escala geológica. Por cierto, me gustó tu calcetín izquierdo.”',
+        badge: 'Tier A • Gaslighter'
+      },
+      shower: {
+        title: '🚿 La Regadera',
+        text: '“¿Querías agua tibia? Aquí no hacemos eso. Elige entre pingüino o volcán en erupción.”',
+        badge: 'Tier A • Bipolar'
+      },
+      blender: {
+        title: '🌪️ La Licuadora',
+        text: '“Voy a sonar como turbina de avión a las 7 AM y aun así te dejaré un trozo intacto de fresa.”',
+        badge: 'Tier A • Escandalosa'
+      },
+      toaster: {
+        title: '🍞 El Tostador',
+        text: '“Te distraes 2 segundos viendo el celular y te entrego un pedazo oficial de carbón vegetal.”',
+        badge: 'Tier B • Dramático'
+      },
+      fridge: {
+        title: '🧊 El Refrigerador',
+        text: '“BEEP. BEEP. BEEP. Ya decidiste que no hay nada nuevo en 4 segundos, cierra la puerta.”',
+        badge: 'Tier B • Intensito'
+      },
+      coffee: {
+        title: '☕ La Cafetera',
+        text: '“Claro que hago café… pero primero déjame pedirte que me descalcifiques antes de tu primer sorbo.”',
+        badge: 'Tier B • Exigente'
+      },
+      fan: {
+        title: '🌀 El Ventilador',
+        text: '“Solo te aviento el mismo aire caliente con un leve rechinido para que sientas que trabajo.”',
+        badge: 'Tier C • Inofensivo'
+      },
+      airfryer: {
+        title: '🍟 La Air Fryer',
+        text: '“Soy la única que te trata bien, solo no olvides sacudir la canasta a la mitad o me ofendo.”',
+        badge: 'Tier C • Consentida'
+      }
+    };
+
+    function showQuote(key) {
+      const q = quotes[key];
+      if (!q) return;
+      document.getElementById('quoteTitle').textContent = q.title;
+      document.getElementById('quoteText').textContent = q.text;
+      document.getElementById('quoteBadge').textContent = q.badge;
+    }
+
+    // Reacción con confeti (Diapositiva 7)
+    function triggerParty() {
+      votes++;
+      document.getElementById('voteCount').textContent = votes;
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 90,
+          spread: 70,
+          origin: { y: 0.65 },
+          colors: ['#FF4D4D', '#FFE66D', '#4ECDC4', '#C4B5FD', '#86EFAC']
+        });
+      }
+    }
+
+    // Inicializar
+    updateUI();
+  </script>
+</body>
+</html>
